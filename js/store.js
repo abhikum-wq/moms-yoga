@@ -7,6 +7,8 @@
   const St = Y.Store = { saved: true };
   // Shown inside another website, iPhones and Safari drop what a page saved as soon as the browser closes. The app says so there.
   const nav = globalThis.navigator, ua = (nav && nav.userAgent) || ''; St.brief = !!globalThis.document && globalThis.self !== globalThis.top && (/iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrom|Android/.test(ua)));
+  // In an ordinary Safari tab, an iPhone may clear what is saved after a week without use. Opened from the home screen it is kept, separately from Safari.
+  St.tab = !!globalThis.document && globalThis.self === globalThis.top && nav.standalone === false;
   St.day = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;   // the local date
   // read what was saved, and quietly repair anything missing or odd
   St.clean = o => {
