@@ -28,13 +28,13 @@
 
   // ---- a sheet that slides up from the bottom (a native dialog, so focus and Escape just work)
   U.sheet = (html, o = {}) => {
-    const d = U.el(`<dialog class="sheet ${o.cls || ''}" aria-label="${U.esc(o.label || 'Options')}"><div class="in" tabindex="-1" autofocus>${o.fixed ? '' : `<button class="x round" data-close aria-label="Close">${U.icon('close')}</button>`}${html}</div></dialog>`);
+    const d = U.el(`<dialog class="sheet ${o.cls || ''}" aria-label="${U.esc(o.label || 'Options')}"><div class="in" tabindex="-1" autofocus>${o.fixed ? '' : `<button class="x round" data-close aria-label="Close">${U.icon('close')}</button>`}${html}</div><i class="edge" aria-hidden="true"></i></dialog>`);
     document.body.append(d); const done = v => { if (d.open) d.close(); d.remove(); if (o.onclose) o.onclose(v); };
     d.addEventListener('click', e => { if ((e.target === d && !o.fixed) || e.target.closest('[data-close]')) done(); }); d.addEventListener('cancel', e => { e.preventDefault(); if (!o.fixed) done(); });
     d.shut = done; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); U.$('.in', d).focus({ preventScroll: true }); U.$('.in', d).scrollTop = 0; return d;
   };
   let timer = 0;
-  U.toast = t => { const n = U.$('#toast'); n.textContent = t; n.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => n.classList.remove('on'), 4200); };
+  U.toast = t => { const n = U.$('#toast'), said = U.$('#said') || {}; n.textContent = said.textContent = t; n.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => { n.classList.remove('on'); said.textContent = ''; }, 4200); };   // shown in one place, read aloud by VoiceOver from the other
 
   // ---- words
   const P = Y.Planner, G = Y.Guide;

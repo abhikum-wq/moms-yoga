@@ -8,7 +8,7 @@
   PL.start = (plan, o = {}) => {
     if (!plan.items.length) return; Sound.unlock();
     r = { plan, i: Math.min(o.at || 0, plan.items.length - 1), set: 1, n: 0, order: ['L'], phase: '', left: 0, total: 1, rep: 0, paused: false, active: 0, done: (o.log || []).slice(), practice: !!plan.practice, ctx: Store.ctx(plan.goal ? { goal: plan.goal } : { goal: 'both' }) };
-    box = $('#player'); box.hidden = false; document.body.classList.add('playing');
+    box = $('#player'); box.hidden = false; document.body.classList.add('playing'); scrollTo(0, 0);
     box.replaceChildren(el(`<section class="player" aria-label="Session">
       <div class="stage" role="img" aria-label="Moving figure"></div>
       <div class="head"><button class="round" data-quit aria-label="End the session">${icon('close')}</button><div class="bar" aria-hidden="true"></div><button class="round" data-voice></button></div>
@@ -127,7 +127,7 @@
   }
   function quit() {
     pause(true); if (r.practice) return leave(); const n = r.done.length;
-    const d = U.sheet(`<h2>Stop here?</h2><p>${n ? `You’ve done ${n} of ${r.plan.items.length} moves. That counts.` : 'You can start again whenever you like.'}</p><button class="btn main wide" data-close>Keep going</button><div class="pair">${n ? '<button class="btn" data-save>Finish and save</button>' : ''}<button class="btn" data-leave>Leave</button></div>`, { label: 'Stop the session' });
+    const d = U.sheet(`<h2>Stop here?</h2><p>${n ? `You’ve done ${n} of ${r.plan.items.length} moves. That counts.` : 'You can start again whenever you like.'}</p><button class="btn main wide" data-close>Keep going</button><div class="pair">${n ? '<button class="btn" data-save>Finish and save</button>' : ''}<button class="btn" data-leave>Leave</button></div>`, { label: 'Stop the session', onclose: v => { if (!v) pause(false); } });
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('save' in b.dataset) { d.shut(1); finish(); } else if ('leave' in b.dataset) { d.shut(1); leave(); } });
   }
   function leave(to) { Sound.hush(); Sound.awake(false); removeEventListener('keydown', keys); if (raf) cancelAnimationFrame(raf); raf = 0; r = null; box.hidden = true; box.replaceChildren(); document.body.classList.remove('playing'); Y.App.show(to); }
