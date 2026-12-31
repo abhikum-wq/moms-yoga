@@ -1,6 +1,6 @@
 /* guide.js: what each exercise is, how to do it well, and what it asks of the body.
    Written for the LEFT side; {left} and {right} swap when she does the other side.
-     kind    strength, stretch, mobility, balance or rest       pos   chair, stand, kneel or floor
+     kind    strength, stretch, mobility, balance or rest       pos   stand, kneel or floor        kit  needs dumbbells   brisk  gets warm quickly, not for easing pain
      level   1 gentle, 2 medium, 3 stronger                     slots what it covers in a session
      work / assist / stretch   muscles lit up on the figure
      one     the side a muscle works on, when it is only one side
@@ -15,45 +15,21 @@
   const add = (id, name, sk, o) => { G[id] = { id, name, sk, work: [], assist: [], stretch: [], one: {}, load: {}, help: {}, no: [], tips: {}, ...o }; };
 
   // ------------------------------------------------------------------ warm-up, breath and gentle movement
-  add('breath', 'Belly breathing', 'Pranayama', {
-    kind: 'rest', pos: 'chair', level: 1, slots: ['open', 'close'], assist: ['abs'], hold: [40, 50, 60],
+  add('breath', 'Standing breath', 'Pranayama', {
+    kind: 'rest', pos: 'stand', level: 1, slots: ['open', 'close'], assist: ['abs'], hold: [40, 50, 60],
     help: { neck: 1, shoulder: 1, belly: 1, chest: 1 },
-    steps: [['Sit tall with both feet flat. Rest one hand on your belly and one on your chest.', 0], ['Breathe in through your nose for four counts. Feel your belly rise into your hand.', 0], ['Breathe out slowly for six counts and let your shoulders drop.', 0]],
+    steps: [['Stand tall, feet hip-width apart. Rest one hand on your belly and one on your chest.', 0], ['Breathe in through your nose for four counts. Feel your belly rise into your hand.', 0], ['Breathe out slowly for six counts and let your shoulders drop.', 0]],
     form: ['The hand on your belly moves more than the hand on your chest', 'Your out-breath is longer than your in-breath', 'Jaw, neck and shoulders stay soft'],
     wrong: ['Forcing big breaths, which can make you light-headed'], feel: 'Slow movement in your belly, and your shoulders letting go',
     easy: 'Breathe at your own pace without counting.', hard: 'Lengthen the out-breath to eight counts.'
   });
-  add('mountain', 'Mountain with arm lifts', 'Tadasana', {
-    kind: 'mobility', pos: 'stand', level: 1, slots: ['warm', 'shoulders'], work: ['delts'], assist: ['abs', 'quads'], stretch: ['lats'], reps: [5, 6, 8], pace: [3.2, 0.8],
-    load: { shoulder: 1 }, help: { upperback: 1, neck: 1 },
-    steps: [['Stand with your feet hip-width apart, weight even on both feet, knees soft.', 0], ['Lift the top of your head toward the ceiling and let your shoulders drop.', 0], ['Breathe in and float both arms up, palms facing each other.', 1], ['Breathe out and lower your arms slowly.', 0]],
-    form: ['Ears, shoulders, hips and ankles line up', 'Ribs stay down as your arms rise', 'Knees are soft, never locked'],
-    wrong: ['Rounding the shoulders and letting the head drift forward', 'Arching the lower back to lift the arms higher'], feel: 'Length through your sides and steadiness in your feet',
-    easy: 'Lift your arms only to shoulder height.', hard: 'Rise a little onto your toes as your arms go up.'
-  });
-  add('shoulderrolls', 'Shoulder rolls', 'Skandha Chakra', {
-    kind: 'mobility', pos: 'chair', level: 1, slots: ['warm', 'neck'], work: ['traps'], assist: ['upperback'], reps: [6, 8, 10], loop: [0, 1, 2], pace: [1.3, 0.2],
-    load: { shoulder: 1, neck: 1 }, help: { neck: 3, shoulder: 3, upperback: 3, arm: 1 },
-    steps: [['Sit tall with your hands resting on your thighs.', 0], ['Breathe in and lift both shoulders toward your ears.', 1], ['Roll them back and squeeze your shoulder blades gently together.', 2], ['Breathe out and let them slide all the way down.', 0]],
-    form: ['Slow, round circles', 'Chin stays level', 'Arms stay heavy and relaxed'],
-    wrong: ['Rushing, or poking the chin forward'], feel: 'Warmth across the tops of your shoulders',
-    easy: 'Make smaller circles.', hard: 'Pause for two counts with your shoulder blades together.'
-  });
   add('neckstretch', 'Neck side stretch', 'Griva Sanchalana', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['neck', 'warm'], stretch: ['neck', 'traps'], hold: [16, 24, 30], one: { neck: 'R', traps: 'R' },
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['neck', 'shoulders'], stretch: ['neck', 'traps'], hold: [16, 24, 30], one: { neck: 'R', traps: 'R' },
     load: { neck: 1 }, help: { neck: 3, shoulder: 2, upperback: 1 },
-    steps: [['Sit tall and let both shoulders sink.', 0], ['Tip your {left} ear toward your {left} shoulder until the {right} side of your neck pulls gently.', 1], ['Now turn your nose a little toward your {left} armpit and hold again.', 2], ['Lift your head slowly back to the middle.', 0]],
+    steps: [['Stand tall and let both shoulders sink.', 0], ['Tip your {left} ear toward your {left} shoulder until the {right} side of your neck pulls gently.', 1], ['Now turn your nose a little toward your {left} armpit and hold again.', 2], ['Lift your head slowly back to the middle.', 0]],
     form: ['Both shoulders stay low and level', 'Only the weight of your head does the stretching', 'Your breathing stays slow'],
     wrong: ['Leaning the whole body and hiking the shoulder up', 'Pulling on your head with your hand'], feel: 'A mild pull from below your {right} ear to the shoulder',
     easy: 'Tilt only halfway.', hard: 'Reach your {right} fingertips toward the floor.'
-  });
-  add('chaircat', 'Seated cat and cow', 'Marjaryasana on a chair', {
-    kind: 'mobility', pos: 'chair', level: 1, slots: ['warm', 'spine'], assist: ['abs'], stretch: ['lowback', 'upperback'], reps: [6, 8, 10], loop: [1, 2], pace: [2.6, 0.6],
-    load: { lowback: 1, upperback: 1 }, help: { lowback: 3, upperback: 3, neck: 2, belly: 1 }, no: ['bones'],
-    steps: [['Sit near the front of the chair, hands on your thighs, feet flat.', 0], ['Breathe in. Tip your pelvis forward, lift your chest and look slightly up.', 1], ['Breathe out. Tuck your tailbone, round your back and let your chin come down.', 2]],
-    form: ['The movement starts at your pelvis and the spine follows', 'Small and smooth beats big', 'Shoulders stay away from your ears'],
-    wrong: ['Moving only the head and neck', 'Throwing the head back'], feel: 'Each part of your back opening and closing',
-    easy: 'Make the movement smaller.', hard: 'Pause for a full breath in each shape.'
   });
   add('catcow', 'Cat and cow', 'Marjaryasana–Bitilasana', {
     kind: 'mobility', pos: 'kneel', level: 1, slots: ['warm', 'spine'], assist: ['abs'], stretch: ['lowback', 'upperback'], reps: [6, 8, 10], loop: [1, 2], pace: [2.6, 0.6],
@@ -61,10 +37,10 @@
     steps: [['Come onto your hands and knees: wrists under shoulders, knees under hips.', 0], ['Breathe in. Let your belly soften, and lift your chest and tailbone.', 1], ['Breathe out. Press the floor away and round your back toward the ceiling.', 2]],
     form: ['Elbows stay soft, not locked', 'Your spine moves one piece at a time', 'Your neck follows the line of your back'],
     wrong: ['Cranking the head back and sinking into the shoulders', 'Rocking forward and back instead of bending the spine'], feel: 'Your whole back moving, with no pinching',
-    easy: 'Do the seated version on a chair.', hard: 'Pause for a full breath in each shape.'
+    easy: 'Make the movement smaller.', hard: 'Pause for a full breath in each shape.'
   });
   add('pelvictilt', 'Pelvic tilts', 'Supta Kati', {
-    kind: 'mobility', pos: 'floor', level: 1, slots: ['warm', 'spine', 'core'], work: ['abs'], assist: ['glutes'], stretch: ['lowback'], reps: [8, 10, 12], pace: [1.8, 1.6],
+    kind: 'mobility', pos: 'floor', level: 1, slots: ['spine'], work: ['abs'], assist: ['glutes'], stretch: ['lowback'], reps: [8, 10, 12], pace: [1.8, 1.6],
     load: { belly: 1 }, help: { lowback: 3, hip: 1, belly: 1 },
     steps: [['Lie on your back, knees bent, feet flat. Notice the small gap under your lower back.', 0], ['Breathe out, draw your belly in and press your lower back gently into the mat.', 1], ['Breathe in and let the small gap come back.', 0]],
     form: ['Your buttocks stay on the mat', 'It is only a small rock of the pelvis', 'Jaw, neck and shoulders stay relaxed'],
@@ -80,27 +56,19 @@
     easy: 'Move only a few inches each way.', hard: 'Pause for a breath on each side.'
   });
   add('wrists', 'Wrist and forearm stretch', 'Manibandha', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['wrist', 'warm'], stretch: ['forearms'], hold: [20, 30, 40],
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['wrist'], stretch: ['forearms'], hold: [20, 30, 40],
     load: { wrist: 1 }, help: { wrist: 3, arm: 2 },
-    steps: [['Sit tall and press your palms together in front of your chest.', 0], ['Keep your palms together and lower your hands until you feel a stretch.', 1], ['Turn your fingers down, backs of the hands together, and hold again.', 2]],
+    steps: [['Stand tall and press your palms together in front of your chest.', 0], ['Keep your palms together and lower your hands until you feel a stretch.', 1], ['Turn your fingers down, backs of the hands together, and hold again.', 2]],
     form: ['Elbows wide, shoulders low', 'The heels of your hands stay touching', 'The stretch stays mild'],
     wrong: ['Pushing on through pain, tingling or numbness'], feel: 'A light stretch along the inside, then the outside, of your forearms',
     easy: 'Lower your hands less.', hard: 'Hold each position for a few more breaths.'
-  });
-  add('ankles', 'Ankle pumps and circles', 'Goolf Chakra', {
-    kind: 'mobility', pos: 'chair', level: 1, slots: ['ankle', 'warm'], work: ['shins'], assist: ['calves'], stretch: [], reps: [8, 10, 12], loop: [1, 2], pace: [1.2, 0.3], one: { shins: 'L', calves: 'L' },
-    load: { foot: 1 }, help: { foot: 3, calf: 3, knee: 1 },
-    steps: [['Sit tall and lift your {left} foot off the floor.', 0], ['Pull your toes toward you.', 1], ['Point your toes away. Finish with a few slow circles each way.', 2]],
-    form: ['Only the ankle moves', 'Use the fullest range that feels good', 'Hold the seat if you need to'],
-    wrong: ['Swinging the whole leg'], feel: 'Your shin, then your calf, working lightly',
-    easy: 'Keep your heel on the floor.', hard: 'Trace the letters of the alphabet with your big toe.'
   });
   add('rest', 'Final rest', 'Savasana', {
     kind: 'rest', pos: 'floor', level: 1, slots: ['close'], hold: [60, 90, 120], help: { neck: 1, shoulder: 1, upperback: 1, lowback: 2, hip: 1 },
     steps: [['Lie on your back with a pillow under your knees, arms away from your sides, palms up.', 0], ['Close your eyes. Feel your belly rise and fall, and let the floor hold you.', 0], ['To get up, roll onto your side first, then push up with your hands.', 0]],
     form: ['Your lower back rests comfortably', 'A small pillow under your head is fine', 'Keep warm with a blanket or socks'],
     wrong: ['Jumping straight up, which can make you dizzy'], feel: 'Heavy, warm and quiet',
-    easy: 'Rest in a chair instead.', hard: 'Stay for five minutes.'
+    easy: 'Rest on your bed instead.', hard: 'Stay for five minutes.'
   });
 
   // ------------------------------------------------------------------ stretches
@@ -152,14 +120,6 @@
     wrong: ['Lifting the head and shoulders to drag the leg closer', 'Bouncing the leg'], feel: 'The middle of the back of your {left} thigh',
     easy: 'Keep the knee bent and hold behind your thigh.', hard: 'Slide your other leg out straight along the mat.'
   });
-  add('chairham', 'Seated hamstring stretch', 'Janu Sirsasana on a chair', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['hams', 'cool'], stretch: ['hamstrings', 'calves'], hold: [20, 30, 40], one: { hamstrings: 'L', calves: 'L' },
-    load: { thighB: 1, lowback: 1, calf: 1 }, help: { thighB: 3, calf: 2, lowback: 1 },
-    steps: [['Sit on the front edge of the chair. Stretch your {left} leg out, heel down, toes up.', 0], ['Keep your back long and tip forward from your hips until the thigh pulls gently.', 1], ['Rest your hands on your thighs and breathe.', 1]],
-    form: ['Your chest leads and your back stays long', 'Your toes point to the ceiling', 'Your other foot stays flat'],
-    wrong: ['Rounding the back to reach for the toes', 'Bouncing'], feel: 'Behind your {left} thigh and knee',
-    easy: 'Bend the stretched knee a little.', hard: 'Pull your toes further toward you.'
-  });
   add('fig4', 'Lying figure four', 'Supta Kapotasana', {
     kind: 'stretch', pos: 'floor', level: 1, slots: ['hips', 'cool'], stretch: ['glutes', 'abductors'], hold: [24, 30, 45], one: { glutes: 'L', abductors: 'L' },
     load: { hip: 1, knee: 1 }, help: { buttock: 3, hip: 3, lowback: 2 }, no: ['hips'],
@@ -167,14 +127,6 @@
     form: ['Your {left} foot stays flexed to protect the knee', 'Your tailbone stays on the mat', 'Your arms do the pulling, not your neck'],
     wrong: ['Pushing down on the bent knee'], feel: 'Deep in your {left} buttock, never in the knee',
     easy: 'Stay in the first position. That may be plenty.', hard: 'Draw the thigh a little closer on each breath out.'
-  });
-  add('fig4chair', 'Seated figure four', 'Kapotasana on a chair', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['hips', 'cool'], stretch: ['glutes', 'abductors'], hold: [20, 30, 40], one: { glutes: 'L', abductors: 'L' },
-    load: { hip: 1, knee: 1 }, help: { buttock: 3, hip: 3, lowback: 1 }, no: ['hips'],
-    steps: [['Sit tall. Rest your {left} ankle on your {right} thigh, just above the knee.', 0], ['Keep your back long and lean forward from your hips until your {left} buttock stretches.', 1]],
-    form: ['Your {left} foot stays flexed', 'Your back stays long as you lean', 'Your {right} foot stays flat on the floor'],
-    wrong: ['Rounding the back, or pressing down on the knee'], feel: 'Your {left} buttock and outer hip',
-    easy: 'Rest the ankle on your shin or a low stool.', hard: 'Lean in a little further on each breath out.'
   });
   add('butterfly', 'Butterfly', 'Baddha Konasana', {
     kind: 'stretch', pos: 'floor', level: 1, slots: ['hips', 'inner'], stretch: ['adductors'], assist: ['lowback'], hold: [24, 36, 50],
@@ -198,28 +150,28 @@
     steps: [['Kneel on a cushion and step your {left} foot forward, knee above ankle.', 0], ['Tuck your tailbone gently under and stand tall through your body.', 0], ['Slide your hips forward until the front of your {right} hip stretches.', 1]],
     form: ['Your front knee stays above the ankle', 'Your body stays upright, ribs over hips', 'You tuck your tailbone before you slide'],
     wrong: ['Arching the lower back, with the front knee past the toes', 'Tipping the body forward'], feel: 'The front of your {right} hip and thigh',
-    easy: 'Hold a chair beside you and move less.', hard: 'Lift your {right} arm up beside your ear.'
+    easy: 'Stay near a wall and move less.', hard: 'Lift your {right} arm up beside your ear.'
   });
   add('quadstretch', 'Standing thigh stretch', 'Natarajasana, easy', {
     kind: 'stretch', pos: 'stand', level: 2, slots: ['front'], stretch: ['quads', 'hipflexors'], assist: ['abductors'], hold: [16, 24, 30], one: { quads: 'L', hipflexors: 'L', abductors: 'R' },
     load: { knee: 2, thighF: 1, foot: 1 }, help: { thighF: 3, hip: 1 }, no: ['balance', 'knees'],
-    steps: [['Stand beside a sturdy chair and hold it with your {right} hand.', 0], ['Bend your {left} knee and catch your foot, sock or trouser leg behind you.', 1], ['Point that knee straight down and tuck your tailbone until the thigh stretches.', 1]],
+    steps: [['Stand beside a wall and rest your {right} hand on it.', 0], ['Bend your {left} knee and catch your foot, sock or trouser leg behind you.', 1], ['Point that knee straight down and tuck your tailbone until the thigh stretches.', 1]],
     form: ['Your knees stay close together', 'You stand tall', 'Your standing knee stays soft'],
     wrong: ['Pulling the knee out to the side and arching the back'], feel: 'The front of your {left} thigh',
     easy: 'Loop a strap round your ankle to reach it.', hard: 'Press your foot lightly back into your hand.'
   });
   add('calfwall', 'Calf stretch at the wall', 'Parsvottanasana at a wall', {
-    kind: 'stretch', pos: 'stand', level: 1, slots: ['calves'], stretch: ['calves'], hold: [20, 30, 40], one: { calves: 'R' },
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['calves', 'cool'], stretch: ['calves'], hold: [20, 30, 40], one: { calves: 'R' },
     load: { calf: 1 }, help: { calf: 3, foot: 3, thighB: 1 },
     steps: [['Face a wall with your hands on it at shoulder height.', 0], ['Step your {right} foot back, toes pointing at the wall, and press that heel down.', 1], ['Bend your front knee until your back calf stretches.', 1]],
     form: ['Your back heel stays down', 'Your back toes point straight ahead', 'Your body makes one long line'],
     wrong: ['The back foot turning out and the heel lifting'], feel: 'The middle of your {right} calf',
     easy: 'Take a shorter step.', hard: 'Bend your back knee a little to reach the lower calf.'
   });
-  add('halfdog', 'Half dog at a chair', 'Ardha Uttanasana', {
-    kind: 'stretch', pos: 'stand', level: 1, slots: ['hams', 'shoulders', 'spine'], stretch: ['hamstrings', 'lats'], assist: ['upperback'], hold: [16, 24, 32],
+  add('halfdog', 'Half dog at the wall', 'Ardha Uttanasana', {
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['hams', 'shoulders', 'spine', 'cool'], stretch: ['hamstrings', 'lats'], assist: ['upperback'], hold: [16, 24, 32],
     load: { thighB: 1, shoulder: 1, lowback: 1 }, help: { upperback: 3, shoulder: 2, thighB: 2, lowback: 2 },
-    steps: [['Put a sturdy chair against a wall. Stand behind it with your hands on its back.', 0], ['Walk your feet back and fold from your hips until your back is long and flat.', 1], ['Press your hands down lightly and reach your hips away from them.', 1]],
+    steps: [['Stand facing a wall with your hands on it at waist height.', 0], ['Walk your feet back and fold from your hips until your back is long and flat.', 1], ['Press your hands into the wall and reach your hips away from them.', 1]],
     form: ['Your ears are level with your arms', 'Your knees stay soft', 'You bend at the hips, not the waist'],
     wrong: ['Rounding the back and hanging the head'], feel: 'Behind your thighs and along the sides of your back',
     easy: 'Fold only halfway and bend your knees more.', hard: 'Straighten your legs a little more.'
@@ -230,7 +182,7 @@
     steps: [['Start on your hands and knees, toes tucked, fingers spread wide.', 0], ['Breathe out and lift your hips up and back. Keep your knees a little bent.', 1], ['Press the floor away so your back grows long. Let your head hang.', 1]],
     form: ['A long back matters more than straight legs', 'Your weight shifts back toward your legs', 'Your fingers press down evenly'],
     wrong: ['Rounding the back and dumping weight into the shoulders'], feel: 'Strong arms, long back, a pull behind the legs',
-    easy: 'Do half dog at a chair.', hard: 'Ease one heel at a time toward the floor.'
+    easy: 'Do half dog at the wall.', hard: 'Ease one heel at a time toward the floor.'
   });
   add('legswall', 'Legs up the wall', 'Viparita Karani', {
     kind: 'rest', pos: 'floor', level: 1, slots: ['close', 'cool', 'hams'], stretch: ['hamstrings'], hold: [60, 90, 150],
@@ -238,34 +190,18 @@
     steps: [['Sit sideways next to a wall, then lower yourself onto your back.', 0], ['Slide your legs up the wall. Move your hips away from it if your legs pull.', 1], ['Rest your arms out to the sides and breathe slowly.', 1]],
     form: ['Your lower back and head rest easily', 'Your knees are soft', 'Your face stays relaxed'],
     wrong: ['Staying up if your feet tingle or your head feels full'], feel: 'Your legs getting lighter',
-    easy: 'Rest your calves on a chair seat instead.', hard: 'Stay for five minutes.'
+    easy: 'Rest your calves on the edge of your bed instead.', hard: 'Stay for five minutes.'
   });
   add('sidebend', 'Standing side bend', 'Parsva Urdhva Hastasana', {
-    kind: 'stretch', pos: 'stand', level: 1, slots: ['side', 'warm'], stretch: ['obliques', 'lats'], hold: [12, 18, 24], one: { obliques: 'L', lats: 'L' },
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['side', 'warm', 'cool'], stretch: ['obliques', 'lats'], hold: [12, 18, 24], one: { obliques: 'L', lats: 'L' },
     load: { shoulder: 1, lowback: 1 }, help: { upperback: 2, lowback: 1 }, no: ['bones'],
     steps: [['Stand with your feet a little wider than your hips.', 0], ['Breathe in and reach your {left} arm up beside your ear.', 1], ['Breathe out and lean to the {right}, sliding your {right} hand down your leg.', 1]],
     form: ['Both feet press down evenly', 'Your body stays flat, as if between two walls', 'You reach up first, then over'],
     wrong: ['Twisting, or dropping the chest forward'], feel: 'All down your {left} side',
     easy: 'Keep the top hand on your hip.', hard: 'Take one more breath and reach a little longer.'
   });
-  add('chairside', 'Seated side bend', 'Parsva Sukhasana', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['side', 'warm'], stretch: ['obliques', 'lats'], hold: [12, 18, 24], one: { obliques: 'L', lats: 'L' },
-    load: { shoulder: 1, lowback: 1 }, help: { upperback: 2, lowback: 1 }, no: ['bones'],
-    steps: [['Sit tall with both feet flat.', 0], ['Rest your {right} hand on the seat. Breathe in and reach your {left} arm up.', 1], ['Breathe out and lean to the {right}. Keep both hips heavy on the seat.', 1]],
-    form: ['Both hips stay on the seat', 'Your chest faces forward', 'You lengthen before you lean'],
-    wrong: ['Tipping forward or lifting one hip'], feel: 'Along your {left} ribs and waist',
-    easy: 'Keep the top hand on your shoulder.', hard: 'Hold for two more breaths.'
-  });
-  add('chairtwist', 'Seated twist', 'Bharadvajasana on a chair', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['twist'], stretch: ['obliques', 'upperback'], hold: [16, 22, 30],
-    load: { lowback: 1, neck: 1, upperback: 1 }, help: { upperback: 3, lowback: 2 }, no: ['bones', 'hips'],
-    steps: [['Sit tall with both feet flat.', 0], ['Breathe in to grow taller. Breathe out and turn to the {left}: ribs, shoulders, then head.', 1], ['Rest your {right} hand on your {left} thigh and your {left} hand on the chair back.', 1]],
-    form: ['Your knees stay facing forward', 'You grow taller before you turn', 'The turn comes from your middle back'],
-    wrong: ['Slumping and hauling yourself round with your arms'], feel: 'Around your ribs and between your shoulder blades',
-    easy: 'Turn only a little and keep looking forward.', hard: 'Turn a touch further on each breath out.'
-  });
   add('chestwall', 'Chest stretch at the wall', 'Parsva Hasta', {
-    kind: 'stretch', pos: 'stand', level: 1, slots: ['chest', 'shoulders'], stretch: ['pecs', 'delts', 'biceps'], hold: [16, 24, 32], one: { pecs: 'L', delts: 'L', biceps: 'L' },
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['chest', 'shoulders', 'cool'], stretch: ['pecs', 'delts', 'biceps'], hold: [16, 24, 32], one: { pecs: 'L', delts: 'L', biceps: 'L' },
     load: { shoulder: 1, chest: 1, arm: 1 }, help: { chest: 3, shoulder: 2, upperback: 2, arm: 1, neck: 1 },
     steps: [['Stand an arm’s length from a wall on your {left}. Place your {left} palm on it, just below shoulder height.', 0], ['Turn your feet and body slowly to the {right} until your chest opens.', 1], ['Keep that shoulder low and breathe.', 1]],
     form: ['Your shoulder stays down, away from your ear', 'Your whole body turns, not just your chest', 'Your ribs stay down'],
@@ -273,46 +209,30 @@
     easy: 'Bend your elbow, or place your hand lower.', hard: 'Turn a little further.'
   });
   add('hug', 'Big hug', 'Garudasana arms, easy', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['shoulders', 'neck'], stretch: ['upperback', 'delts'], hold: [16, 22, 30],
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['shoulders', 'neck', 'cool'], stretch: ['upperback', 'delts'], hold: [16, 22, 30],
     load: { shoulder: 1, upperback: 1 }, help: { upperback: 3, shoulder: 2, neck: 1 }, no: ['bones'],
-    steps: [['Sit tall and open your arms wide as you breathe in.', 0], ['Breathe out, wrap your arms around yourself and hold your shoulders.', 1], ['Let your head drop a little and breathe into the space between your shoulder blades.', 1]],
+    steps: [['Stand tall and open your arms wide as you breathe in.', 0], ['Breathe out, wrap your arms around yourself and hold your shoulders.', 1], ['Let your head drop a little and breathe into the space between your shoulder blades.', 1]],
     form: ['Your elbows point forward', 'Your shoulders stay low', 'Your breath widens your upper back'],
     wrong: ['Shrugging the shoulders up to the ears'], feel: 'Between your shoulder blades',
     easy: 'Hold your upper arms instead of your shoulders.', hard: 'Lift your elbows a little.'
   });
   add('triceps', 'Overhead arm stretch', 'Gomukhasana arm', {
-    kind: 'stretch', pos: 'chair', level: 1, slots: ['shoulders'], stretch: ['triceps', 'lats'], hold: [14, 20, 28], one: { triceps: 'L', lats: 'L' },
+    kind: 'stretch', pos: 'stand', level: 1, slots: ['shoulders', 'cool'], stretch: ['triceps', 'lats'], hold: [14, 20, 28], one: { triceps: 'L', lats: 'L' },
     load: { shoulder: 2, arm: 1, neck: 1 }, help: { arm: 3, upperback: 1 },
-    steps: [['Sit tall and reach your {left} arm up.', 0], ['Bend that elbow so your hand drops behind your neck.', 1], ['With your {right} hand, ease the elbow gently back.', 1]],
+    steps: [['Stand tall and reach your {left} arm up.', 0], ['Bend that elbow so your hand drops behind your neck.', 1], ['With your {right} hand, ease the elbow gently back.', 1]],
     form: ['Your head stays up, not pushed forward', 'Your ribs stay down', 'The {right} hand only guides'],
     wrong: ['Pushing the head forward, or arching the back'], feel: 'The back of your {left} upper arm',
     easy: 'Do it without the helping hand.', hard: 'Lean slightly to the {right}.'
   });
 
   // ------------------------------------------------------------------ strength
-  add('sitstand', 'Chair stands', 'Sit to stand', {
-    kind: 'strength', pos: 'chair', level: 1, slots: ['legs'], work: ['quads', 'glutes'], assist: ['hamstrings', 'abs', 'calves'], reps: [6, 10, 14], pace: [1.3, 0.35],
-    load: { knee: 2, thighF: 2, buttock: 2, hip: 1, lowback: 1 }, tips: { knees: 'Add a firm cushion to make the seat higher.', hips: 'Add a firm cushion so your hips stay above your knees.' },
-    steps: [['Sit near the front of the chair, feet hip-width apart, a little behind your knees.', 0], ['Lean forward until your nose is over your toes.', 1], ['Press through your heels and stand up tall.', 2], ['Sit back down slowly, as if the seat were hot.', 1]],
-    form: ['Your knees point the same way as your toes', 'Your weight is in your heels', 'You lower yourself slowly instead of dropping'],
-    wrong: ['Knees falling inward and the back rounding', 'Dropping onto the seat'], feel: 'The fronts of your thighs and your buttocks',
-    easy: 'Put a cushion on the seat, or push up from your thighs.', hard: 'Cross your arms over your chest and take three counts to sit.'
-  });
-  add('kneeext', 'Seated leg straightening', 'Dandasana on a chair', {
-    kind: 'strength', pos: 'chair', level: 1, slots: ['legs'], work: ['quads'], assist: ['hipflexors', 'shins'], reps: [6, 8, 12], pace: [1.7, 2.2], one: { quads: 'L', hipflexors: 'L', shins: 'L' },
-    load: { knee: 1, thighF: 2 }, help: { knee: 3 },
-    steps: [['Sit tall, well back in the chair, feet flat.', 0], ['Slowly straighten your {left} knee and pull your toes toward you.', 1], ['Tighten the front of your thigh for two counts.', 1], ['Lower slowly.', 0]],
-    form: ['Your back stays tall', 'You move slowly both ways', 'Your thigh stays on the seat'],
-    wrong: ['Slumping back and swinging the leg up'], feel: 'The front of your {left} thigh, just above the knee',
-    easy: 'Straighten only halfway.', hard: 'Hold for five counts at the top.'
-  });
-  add('chairpose', 'Chair pose', 'Utkatasana', {
+  add('chairpose', 'Squat hold', 'Utkatasana', {
     kind: 'strength', pos: 'stand', level: 2, slots: ['legs'], work: ['quads', 'glutes'], assist: ['lowback', 'delts', 'calves', 'abs'], hold: [10, 16, 24],
     load: { knee: 3, thighF: 3, buttock: 2, lowback: 2, hip: 1, shoulder: 1, calf: 1 }, no: ['knees'], tips: { bp: 'Keep your arms low and keep breathing out.' },
-    steps: [['Stand with your feet hip-width apart, arms out in front.', 0], ['Push your hips back and down, as if a chair were behind you.', 1], ['Reach your arms forward and up. Keep your weight in your heels.', 1]],
+    steps: [['Stand with your feet hip-width apart, arms out in front.', 0], ['Push your hips back and down, as if to sit down.', 1], ['Reach your arms forward and up. Keep your weight in your heels.', 1]],
     form: ['You can still see your toes in front of your knees', 'Your chest stays lifted and your back long', 'Your heels stay heavy'],
     wrong: ['Heels lifting, knees far past the toes, back rounding', 'Holding your breath'], feel: 'Thighs and buttocks working hard',
-    easy: 'Bend only a little, with a real chair behind you.', hard: 'Sink an inch lower.'
+    easy: 'Bend only a little.', hard: 'Sink an inch lower.'
   });
   add('warrior2', 'Warrior two', 'Virabhadrasana II', {
     kind: 'strength', pos: 'stand', level: 2, slots: ['legs', 'inner'], work: ['quads', 'glutes', 'delts'], assist: ['abductors', 'obliques'], stretch: ['adductors'], hold: [12, 20, 30], one: { quads: 'L', glutes: 'L', abductors: 'L' },
@@ -328,7 +248,7 @@
     steps: [['Step your {left} foot forward and your {right} foot back, hands on your hips.', 0], ['Bend your front knee over the ankle and press your back heel down.', 1], ['Lift your arms, palms facing each other. Hold and breathe.', 1]],
     form: ['Your front knee stays above the ankle', 'Your hips face forward', 'Your ribs stay down as your arms lift'],
     wrong: ['Arching the back, with the front knee past the toes'], feel: 'Your front thigh, and the front of your back hip',
-    easy: 'Hold a chair and keep your hands low.', hard: 'Hold for two more breaths.'
+    easy: 'Stay near a wall and keep your hands low.', hard: 'Hold for two more breaths.'
   });
   add('goddess', 'Goddess squat', 'Utkata Konasana', {
     kind: 'strength', pos: 'stand', level: 2, slots: ['legs', 'inner'], work: ['quads', 'adductors', 'glutes'], assist: ['delts', 'upperback', 'calves'], reps: [6, 8, 12], pace: [2, 1.2],
@@ -338,18 +258,10 @@
     wrong: ['Knees falling inward and the chest tipping forward'], feel: 'Inner thighs, fronts of thighs and buttocks',
     easy: 'Lower only a few inches, hands on your thighs.', hard: 'Hold at the bottom for three counts.'
   });
-  add('backlift', 'Back leg lifts', 'Standing locust', {
-    kind: 'strength', pos: 'stand', level: 1, slots: ['hips'], work: ['glutes'], assist: ['hamstrings', 'lowback'], reps: [6, 10, 14], pace: [1.4, 1], one: { glutes: 'L', hamstrings: 'L' },
-    load: { buttock: 2, hip: 1, lowback: 1, thighB: 1, foot: 1 },
-    steps: [['Stand behind a sturdy chair and lean forward a little from your hips.', 0], ['Squeeze your {left} buttock and lift that leg behind you, knee straight.', 1], ['Lower it slowly.', 0]],
-    form: ['Your back stays still', 'A small lift is enough', 'Your standing knee stays soft'],
-    wrong: ['Arching the lower back to lift the leg higher'], feel: 'Your {left} buttock',
-    easy: 'Slide the toes back along the floor.', hard: 'Hold for three counts at the top.'
-  });
   add('sidelift', 'Side leg lifts', 'Standing hip lift', {
     kind: 'strength', pos: 'stand', level: 1, slots: ['hips', 'balance'], work: ['abductors'], assist: ['glutes', 'obliques'], reps: [6, 10, 14], pace: [1.4, 1],
     load: { hip: 2, buttock: 1, foot: 1, knee: 1 },
-    steps: [['Stand tall behind a sturdy chair, hands on its back.', 0], ['Keep your toes facing forward and lift your {left} leg out to the side.', 1], ['Lower it slowly.', 0]],
+    steps: [['Stand tall facing a wall, hands resting on it.', 0], ['Keep your toes facing forward and lift your {left} leg out to the side.', 1], ['Lower it slowly.', 0]],
     form: ['Your body stays upright', 'Your toes face forward, not up', 'Your standing knee stays soft'],
     wrong: ['Leaning the body away and turning the toes up'], feel: 'The outside of your {left} hip, and the hip you stand on',
     easy: 'Tap your foot out to the side instead of lifting.', hard: 'Hold with one hand only.'
@@ -357,42 +269,26 @@
   add('heelraise', 'Heel raises', 'Tadasana on tiptoe', {
     kind: 'strength', pos: 'stand', level: 1, slots: ['ankle', 'balance'], work: ['calves'], assist: ['glutes', 'abs'], reps: [8, 12, 16], pace: [1.5, 0.8],
     load: { calf: 3, foot: 2 },
-    steps: [['Stand behind a chair, fingertips on its back, feet hip-width apart.', 0], ['Press through the balls of your feet and lift both heels.', 1], ['Lower slowly, for a count of three.', 0]],
+    steps: [['Face a wall, fingertips on it, feet hip-width apart.', 0], ['Press through the balls of your feet and lift both heels.', 1], ['Lower slowly, for a count of three.', 0]],
     form: ['Your weight is over your big and second toes', 'Your ankles stay straight, not rolling out', 'Your body rises straight up'],
-    wrong: ['Leaning on the chair and tipping forward'], feel: 'Your calves',
-    easy: 'Do them sitting down.', hard: 'Lift on two feet and lower on one.'
-  });
-  add('toelifts', 'Toe lifts', 'Heel rocks', {
-    kind: 'strength', pos: 'stand', level: 1, slots: ['ankle', 'balance'], work: ['shins'], reps: [8, 12, 16], pace: [1.3, 0.8],
-    load: { calf: 2, foot: 1 },
-    steps: [['Stand tall behind a chair, hands resting on it.', 0], ['Rock your weight into your heels and lift all your toes.', 1], ['Lower them slowly.', 0]],
-    form: ['Your hips stay over your heels', 'Your knees stay soft', 'You hold the chair lightly'],
-    wrong: ['Sticking the hips out behind you'], feel: 'The fronts of your shins',
-    easy: 'Do them sitting down.', hard: 'Hold for three counts at the top.'
+    wrong: ['Leaning on the wall and tipping forward'], feel: 'Your calves',
+    easy: 'Lift only halfway.', hard: 'Lift on two feet and lower on one.'
   });
   add('tree', 'Tree', 'Vrksasana', {
     kind: 'balance', pos: 'stand', level: 2, slots: ['balance'], work: ['abductors', 'calves'], assist: ['quads', 'glutes', 'abs'], stretch: ['adductors'], hold: [12, 20, 30], one: { abductors: 'R', calves: 'R', quads: 'R', glutes: 'R', adductors: 'L' },
     load: { foot: 2, hip: 2, calf: 2, knee: 1, groin: 1 }, no: ['balance', 'hips'],
-    steps: [['Stand beside a chair and rest your {right} hand on it.', 0], ['Place your {left} foot against your {right} calf and let that knee open to the side.', 1], ['Look at one still spot and breathe. Lift your hand off the chair when you feel steady.', 1]],
+    steps: [['Stand tall near a wall, palms together at your chest.', 0], ['Place your {left} foot against your {right} calf and let that knee open to the side.', 1], ['Look at one still spot and breathe. Touch the wall if you wobble.', 1]],
     form: ['Your foot rests on the calf or ankle, never on the knee', 'Your standing knee stays soft', 'Your hips stay level'],
     wrong: ['Pressing the foot on the knee and pushing the hip out to the side'], feel: 'Your standing foot, calf and outer hip',
-    easy: 'Keep your toes on the floor and rest your heel on your ankle.', hard: 'Bring both hands together at your chest.'
+    easy: 'Keep your toes on the floor and rest your heel on your ankle.', hard: 'Float both arms up overhead.'
   });
-  add('warrior3', 'Supported warrior three', 'Virabhadrasana III', {
+  add('warrior3', 'Warrior three at the wall', 'Virabhadrasana III', {
     kind: 'balance', pos: 'stand', level: 3, slots: ['hips', 'balance', 'back'], work: ['glutes', 'hamstrings'], assist: ['lowback', 'abductors', 'upperback'], hold: [8, 12, 18], one: { hamstrings: 'R', abductors: 'R' },
     load: { lowback: 2, buttock: 3, thighB: 2, foot: 2, hip: 2, knee: 1, shoulder: 1 }, no: ['balance', 'hips'],
-    steps: [['Put a sturdy chair against a wall. Hold its back and fold forward from your hips.', 0], ['Shift onto your {right} leg and lift your {left} leg behind you.', 1], ['Grow long from head to heel, with both hips facing the floor.', 1]],
+    steps: [['Face a wall, hands on it at hip height, and fold forward from your hips.', 0], ['Shift onto your {right} leg and lift your {left} leg behind you.', 1], ['Grow long from head to heel, with both hips facing the floor.', 1]],
     form: ['Your back stays long and flat', 'Both hips face the floor', 'Your standing knee stays soft'],
     wrong: ['Rounding the back and letting the lifted hip roll open'], feel: 'Your {right} buttock and the back of your {right} thigh',
-    easy: 'Keep the lifted toes on the floor.', hard: 'Lighten your hands on the chair.'
-  });
-  add('march', 'Seated marching', 'Core lifts on a chair', {
-    kind: 'strength', pos: 'chair', level: 1, slots: ['core'], work: ['hipflexors', 'abs'], assist: ['quads'], reps: [8, 10, 14], pace: [1.1, 0.6], one: { hipflexors: 'L', quads: 'L' },
-    load: { hip: 2, belly: 1, thighF: 1 }, tips: { hips: 'Lift only an inch or two, so your knee stays below your hip.' },
-    steps: [['Sit tall, away from the chair back, feet flat.', 0], ['Draw your belly in and lift your {left} knee a few inches.', 1], ['Lower it with control.', 0]],
-    form: ['Your back stays tall and still', 'Your belly stays gently drawn in', 'You lower as slowly as you lift'],
-    wrong: ['Leaning back as the knee lifts'], feel: 'Low in your belly and the front of your hip',
-    easy: 'Lift just your heel.', hard: 'Hold for three counts at the top.'
+    easy: 'Keep the lifted toes on the floor.', hard: 'Lighten your hands on the wall.'
   });
   add('wallpush', 'Wall push-ups', 'Chaturanga at a wall', {
     kind: 'strength', pos: 'stand', level: 1, slots: ['push'], work: ['pecs', 'triceps'], assist: ['delts', 'abs'], reps: [6, 10, 14], pace: [1.8, 0.4],
@@ -401,14 +297,6 @@
     form: ['Your body makes one line from head to heels', 'Your elbows angle down, not out like wings', 'Your shoulders stay away from your ears'],
     wrong: ['Hips sagging forward and elbows flaring up'], feel: 'Your chest and the backs of your arms',
     easy: 'Stand closer to the wall.', hard: 'Step your feet further back, or use a kitchen counter.'
-  });
-  add('chairplank', 'Chair plank', 'Phalakasana on a chair', {
-    kind: 'strength', pos: 'stand', level: 2, slots: ['core', 'push'], work: ['abs', 'delts'], assist: ['triceps', 'pecs', 'quads'], hold: [8, 14, 24],
-    load: { shoulder: 2, wrist: 2, arm: 1, lowback: 2, belly: 2, foot: 1 }, no: ['wrists', 'bp'],
-    steps: [['Push a sturdy chair against a wall. Place your hands on the front of the seat.', 0], ['Walk your feet back until your body makes one long slope.', 1], ['Press the seat away, tighten your belly and keep breathing.', 1]],
-    form: ['One straight line from head to heels', 'Your belly is drawn in', 'Your shoulders sit above your hands'],
-    wrong: ['Hips sagging and shoulders creeping up', 'Holding your breath'], feel: 'Your belly and shoulders',
-    easy: 'Use a wall instead of a chair.', hard: 'Lift one foot an inch for two counts.'
   });
   add('kneeplank', 'Knee plank', 'Phalakasana, easy', {
     kind: 'strength', pos: 'kneel', level: 2, slots: ['core', 'push'], work: ['abs'], assist: ['delts', 'triceps', 'pecs'], hold: [8, 14, 22],
@@ -475,36 +363,28 @@
     easy: 'Keep your hands on the mat and lift only your head and chest.', hard: 'Lift your legs an inch as well.'
   });
   add('cactus', 'Cactus arms', 'Goal-post squeeze', {
-    kind: 'strength', pos: 'chair', level: 1, slots: ['pull', 'chest', 'warm'], work: ['upperback'], assist: ['delts', 'traps'], stretch: ['pecs'], reps: [6, 10, 14], pace: [1.8, 1],
+    kind: 'strength', pos: 'stand', level: 1, slots: ['pull', 'chest'], work: ['upperback'], assist: ['delts', 'traps'], stretch: ['pecs'], reps: [6, 10, 14], pace: [1.8, 1],
     load: { shoulder: 1, upperback: 1 }, help: { upperback: 2, neck: 1, chest: 1, shoulder: 1 },
-    steps: [['Sit tall. Bring your forearms up in front of you, elbows at shoulder height.', 0], ['Open your arms wide and squeeze your shoulder blades together.', 1], ['Bring your arms back together slowly.', 0]],
+    steps: [['Stand tall. Bring your forearms up in front of you, elbows at shoulder height.', 0], ['Open your arms wide and squeeze your shoulder blades together.', 1], ['Bring your arms back together slowly.', 0]],
     form: ['Your elbows stay level with your shoulders', 'Your ribs stay down', 'Your shoulders stay low'],
     wrong: ['Arching the back and shrugging the shoulders'], feel: 'Between your shoulder blades, and an opening across your chest',
     easy: 'Keep your elbows lower.', hard: 'Hold the squeeze for five counts.'
   });
-  add('wings', 'Wing lifts', 'Arm raises', {
-    kind: 'strength', pos: 'stand', level: 1, slots: ['shoulder'], work: ['delts'], assist: ['traps', 'upperback'], reps: [6, 10, 14], pace: [1.8, 0.9],
-    load: { shoulder: 2, arm: 1, neck: 1 },
-    steps: [['Stand tall, arms by your sides, thumbs facing forward.', 0], ['Lift your arms out to the sides, no higher than your shoulders.', 1], ['Lower slowly, for a count of three.', 0]],
-    form: ['Your thumbs lead the way up', 'Your shoulders stay away from your ears', 'You stop at shoulder height'],
-    wrong: ['Shrugging and lifting above the shoulders'], feel: 'The outsides of your shoulders',
-    easy: 'Lift only halfway, or do it sitting.', hard: 'Hold a small water bottle in each hand.'
-  });
-  add('towelrow', 'Towel row', 'Seated pull', {
-    kind: 'strength', pos: 'chair', level: 1, slots: ['pull'], work: ['upperback', 'lats', 'biceps'], assist: ['forearms', 'delts'], reps: [8, 12, 16], pace: [1.5, 1],
+  add('towelrow', 'Towel pull', 'Standing pull', {
+    kind: 'strength', pos: 'stand', level: 1, slots: ['pull'], work: ['upperback', 'lats', 'biceps'], assist: ['forearms', 'delts'], reps: [8, 12, 16], pace: [1.5, 1],
     load: { arm: 2, shoulder: 1, wrist: 1, upperback: 2 }, help: { upperback: 2, neck: 1 },
-    steps: [['Sit tall. Hold a rolled towel in both hands and pull it tight.', 0], ['Keep pulling it apart as you draw your elbows back past your ribs.', 1], ['Squeeze your shoulder blades for a count of two.', 1], ['Reach forward again with the towel still tight.', 0]],
+    steps: [['Stand tall. Hold a rolled towel in both hands and pull it tight.', 0], ['Keep pulling it apart as you draw your elbows back past your ribs.', 1], ['Squeeze your shoulder blades for a count of two.', 1], ['Reach forward again with the towel still tight.', 0]],
     form: ['The towel stays tight the whole time', 'Your elbows brush past your ribs', 'Your chest stays lifted'],
     wrong: ['Elbows flying up, shoulders hunching, body leaning back'], feel: 'Your upper back and the fronts of your arms',
     easy: 'Pull the towel less hard.', hard: 'Pull harder and slow the movement down.'
   });
-  add('curls', 'Bottle curls', 'With water bottles', {
-    kind: 'strength', pos: 'stand', level: 1, slots: ['arms'], work: ['biceps'], assist: ['forearms', 'delts'], reps: [6, 10, 14], pace: [1.5, 0.5],
+  add('curls', 'Biceps curls', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 1, kit: true, slots: ['arms'], work: ['biceps'], assist: ['forearms', 'delts'], reps: [6, 10, 14], pace: [1.5, 0.5],
     load: { arm: 2, wrist: 1 },
-    steps: [['Stand tall with a small water bottle in each hand, palms facing forward.', 0], ['Keep your elbows by your ribs and bend your arms.', 1], ['Lower slowly, for a count of three.', 0]],
+    steps: [['Stand tall with a dumbbell in each hand, palms facing forward.', 0], ['Keep your elbows by your ribs and bend your arms.', 1], ['Lower slowly, for a count of three.', 0]],
     form: ['Your elbows stay still by your sides', 'Your body doesn’t sway', 'You lower more slowly than you lift'],
     wrong: ['Leaning back and swinging the elbows forward'], feel: 'The fronts of your upper arms',
-    easy: 'Use empty hands, or do it sitting.', hard: 'Use fuller bottles.'
+    easy: 'Use lighter dumbbells, or lift one arm at a time.', hard: 'Take three counts up and four counts down.'
   });
   add('triangle', 'Triangle', 'Trikonasana', {
     kind: 'stretch', pos: 'stand', level: 2, slots: ['side', 'hams', 'inner'], work: ['obliques'], assist: ['quads', 'delts'], stretch: ['hamstrings', 'adductors'], hold: [14, 20, 28], one: { hamstrings: 'L', adductors: 'L' },
@@ -512,11 +392,153 @@
     steps: [['Step your feet wide, {left} foot turned out, arms out to the sides.', 0], ['Reach to the {left}, then tip from the hip. Rest your {left} hand on a block or your shin.', 1], ['Stretch your {right} arm up. Keep both legs long, knees soft.', 1]],
     form: ['Your chest faces forward, not down', 'Both sides of your waist stay long', 'Your hand rests lightly, without leaning'],
     wrong: ['Dropping the chest and rounding to reach lower'], feel: 'Inner thigh, back of the front leg, and your side',
-    easy: 'Rest your hand on a chair seat.', hard: 'Look up at your top hand.'
+    easy: 'Rest your hand on your shin.', hard: 'Look up at your top hand.'
   });
 
-  // Standing always puts some weight on the feet, so a painful foot means sitting or lying moves only
-  for (const id in Y.Guide) { const g = Y.Guide[id]; if (g.pos === 'stand' && !g.load.foot) g.load.foot = 1; }
+  // ------------------------------------------------------------------ standing warm-ups
+  add('armsweeps', 'Open-heart arm sweeps', 'Hasta Uttanasana, sweeping', {
+    kind: 'mobility', pos: 'stand', level: 1, slots: ['warm', 'chest', 'shoulders'], assist: ['delts', 'upperback'], stretch: ['pecs'], reps: [8, 10, 12], pace: [1.5, 0.5],
+    load: { shoulder: 1 }, help: { chest: 2, shoulder: 2, upperback: 2, arm: 1 },
+    steps: [['Stand tall and reach both arms forward, palms facing each other.', 0], ['Breathe in and sweep your arms wide, lifting your chest.', 1], ['Breathe out and bring your palms back toward each other.', 0]],
+    form: ['Your chest opens, your lower back stays long', 'Your shoulders stay away from your ears', 'One breath for each sweep'],
+    wrong: ['Leaning back and letting the head drop'], feel: 'Across the front of your chest and shoulders',
+    easy: 'Sweep your arms only halfway.', hard: 'Rise onto your toes each time you open.'
+  });
+  add('torsoturn', 'Standing twists', 'Katichakrasana', {
+    kind: 'mobility', pos: 'stand', level: 1, slots: ['warm', 'twist'], work: ['obliques'], assist: ['delts'], stretch: ['upperback'], reps: [6, 8, 10], loop: [1, 0, 2, 0], pace: [1.3, 0.3],
+    load: { lowback: 1, upperback: 1, shoulder: 1 }, help: { upperback: 3, lowback: 2, neck: 1 }, no: ['bones'],
+    steps: [['Stand with your feet wider than your hips, arms out to the sides.', 0], ['Breathe out and turn your chest to one side. Let your eyes follow.', 1], ['Come back to the middle, then turn to the other side.', 2]],
+    form: ['Your hips face mostly forward', 'You turn from your ribs, not your arms', 'Your knees stay soft'],
+    wrong: ['Swinging fast and letting the arms do the work'], feel: 'Your waist and your upper back',
+    easy: 'Cross your arms on your chest and turn less.', hard: 'Pause for a breath at each end.'
+  });
+  add('halfsun', 'Half sun salute', 'Ardha Surya Namaskar', {
+    kind: 'mobility', pos: 'stand', level: 1, slots: ['warm', 'hams', 'spine'], assist: ['delts', 'lowback', 'glutes'], stretch: ['hamstrings', 'lats'], reps: [5, 6, 8], loop: [1, 2], pace: [2.2, 0.7],
+    load: { shoulder: 1, thighB: 1, lowback: 1 }, help: { thighB: 2, lowback: 2, upperback: 2, shoulder: 1 }, no: ['eyes'], tips: { bp: 'Come up slowly, and stop if you feel light-headed.' },
+    steps: [['Stand tall with your feet hip-width apart.', 0], ['Breathe in and reach both arms up.', 1], ['Breathe out, push your hips back and fold with a long, flat back.', 2], ['Press into your heels and sweep back up.', 1]],
+    form: ['You fold from your hips, not your waist', 'Your knees stay soft', 'Your back stays long all the way down and up'],
+    wrong: ['Rounding the back and letting the head hang', 'Rushing up, which can make you dizzy'], feel: 'The backs of your thighs and the whole length of your back',
+    easy: 'Fold only halfway.', hard: 'Touch your shins and pause for a breath.'
+  });
+  add('squatreach', 'Squat and reach', 'Utkatasana flow', {
+    kind: 'mobility', pos: 'stand', level: 1, brisk: true, slots: ['warm', 'legs', 'hips'], work: ['quads', 'glutes'], assist: ['delts', 'abs'], reps: [6, 8, 10], loop: [1, 2], pace: [1.4, 0.4],
+    load: { knee: 2, thighF: 2, buttock: 1, hip: 1, shoulder: 1 }, help: { hip: 2 }, no: ['knees'],
+    steps: [['Stand with your feet a little wider than your hips.', 0], ['Breathe out, sit your hips back and reach down in front of you.', 1], ['Breathe in, press through your heels and reach up tall.', 2]],
+    form: ['Your knees point the same way as your toes', 'Your heels stay down', 'Your chest stays lifted'],
+    wrong: ['Bending forward from the waist instead of sitting back'], feel: 'Your thighs, your buttocks and warmth all over',
+    easy: 'Bend your knees only a little.', hard: 'Rise onto your toes at the top.'
+  });
+  add('kneedrive', 'Standing knee lifts', 'Marching mountain', {
+    kind: 'mobility', pos: 'stand', level: 1, brisk: true, slots: ['warm', 'core', 'balance'], work: ['hipflexors', 'abs'], assist: ['quads', 'calves', 'delts'], reps: [6, 8, 10], loop: [1, 0, 2, 0], pace: [0.9, 0.2],
+    load: { hip: 1, foot: 2, belly: 1, knee: 1 }, help: { hip: 2, lowback: 1 }, no: ['balance', 'hips'],
+    steps: [['Stand tall and reach both arms up.', 0], ['Pull your elbows down as you lift one knee to hip height.', 1], ['Reach up again, then lift the other knee.', 2]],
+    form: ['You stay tall as the knee comes up', 'Your belly draws in', 'Your standing knee stays soft'],
+    wrong: ['Leaning back to get the knee higher'], feel: 'Your belly and the fronts of your hips',
+    easy: 'Lift the knee lower, near a wall.', hard: 'Go a little faster, or pause on one leg.'
+  });
+  add('puppy', 'Puppy pose', 'Uttana Shishosana', {
+    kind: 'stretch', pos: 'kneel', level: 1, slots: ['shoulders', 'chest', 'spine', 'cool'], stretch: ['lats', 'pecs', 'upperback'], hold: [20, 30, 40],
+    load: { knee: 2, shoulder: 1, wrist: 1, neck: 1 }, help: { shoulder: 3, upperback: 3, chest: 2, lowback: 1 }, no: ['knees', 'eyes'],
+    steps: [['Start on your hands and knees.', 0], ['Keep your hips above your knees and walk your hands forward.', 1], ['Let your chest melt toward the mat and breathe.', 1]],
+    form: ['Your hips stay above your knees', 'Your arms are long and active', 'Your neck stays relaxed'],
+    wrong: ['Sinking into the lower back when the shoulders are tight'], feel: 'Your armpits, chest and upper back',
+    easy: 'Walk your hands less far, or rest your forehead on a cushion.', hard: 'Place your elbows on the mat and bring your palms together.'
+  });
+
+  // ------------------------------------------------------------------ stronger moves with no equipment
+  add('squat', 'Squats', 'Utkatasana, moving', {
+    kind: 'strength', pos: 'stand', level: 1, slots: ['legs'], work: ['quads', 'glutes'], assist: ['hamstrings', 'abs', 'lowback'], reps: [8, 12, 16], pace: [1.6, 0.6],
+    load: { knee: 2, thighF: 2, buttock: 2, hip: 1, lowback: 1 }, no: ['knees'], tips: { hips: 'Keep your hips above your knees.' },
+    steps: [['Stand with your feet a little wider than your hips, palms together.', 0], ['Push your hips back and bend your knees, chest lifted.', 1], ['Press through your heels and stand up tall.', 0]],
+    form: ['Your knees point the same way as your toes', 'Your weight stays in your heels', 'Your back stays long'],
+    wrong: ['Heels lifting, knees falling in and the back rounding'], feel: 'The fronts of your thighs and your buttocks',
+    easy: 'Go only a quarter of the way down.', hard: 'Pause at the bottom for three counts.'
+  });
+  add('lunge', 'Step-back lunges', 'Anjaneyasana, moving', {
+    kind: 'strength', pos: 'stand', level: 2, slots: ['legs', 'hips'], work: ['quads', 'glutes'], assist: ['hamstrings', 'calves', 'abs'], stretch: ['hipflexors'], reps: [5, 8, 10], pace: [1.6, 0.5], one: { quads: 'L', glutes: 'L', hamstrings: 'L', hipflexors: 'R', calves: 'R' },
+    load: { knee: 3, thighF: 2, buttock: 2, hip: 2, foot: 2 }, no: ['knees', 'balance'],
+    steps: [['Stand tall with your hands on your hips.', 0], ['Step your {right} foot back and bend both knees toward the floor.', 1], ['Press through your {left} heel and step back up.', 0]],
+    form: ['Your front knee stays above your ankle', 'Your body stays upright', 'The back knee stops before the floor'],
+    wrong: ['Tipping forward and letting the front knee fall inward'], feel: 'Your {left} thigh and buttock',
+    easy: 'Take a smaller step and bend less, near a wall.', hard: 'Hold the bottom for two counts.'
+  });
+  add('hinge', 'Hip hinges', 'Ardha Uttanasana, moving', {
+    kind: 'strength', pos: 'stand', level: 1, slots: ['hips', 'back'], work: ['hamstrings', 'glutes'], assist: ['lowback', 'abs'], reps: [8, 12, 15], pace: [1.8, 0.6],
+    load: { lowback: 2, thighB: 2, buttock: 1, hip: 1 }, no: ['eyes'],
+    steps: [['Stand tall, palms together, knees soft.', 0], ['Push your hips straight back until your chest leans forward.', 1], ['Squeeze your buttocks and stand up tall.', 0]],
+    form: ['Your back stays long and flat', 'Your knees bend only a little', 'Your weight stays in your heels'],
+    wrong: ['Rounding the back instead of moving the hips'], feel: 'The backs of your thighs and your buttocks',
+    easy: 'Lean forward less.', hard: 'Take four counts on the way down.'
+  });
+  add('kneepush', 'Knee push-ups', 'Chaturanga, knees down', {
+    kind: 'strength', pos: 'kneel', level: 2, slots: ['push', 'core'], work: ['pecs', 'triceps'], assist: ['delts', 'abs'], reps: [4, 8, 12], pace: [1.8, 0.3],
+    load: { wrist: 3, shoulder: 3, arm: 2, chest: 2, belly: 2, knee: 2, lowback: 1 }, no: ['wrists', 'knees'], tips: { bp: 'Breathe out as you push up. Never hold your breath.' },
+    steps: [['From your hands and knees, walk forward into one line from head to knees.', 0], ['Bend your elbows and lower your chest toward the mat.', 1], ['Breathe out and press the floor away.', 0]],
+    form: ['Your body moves as one piece', 'Your elbows point back at an angle', 'Your belly stays firm'],
+    wrong: ['Hips sagging while the chest stays up'], feel: 'Your chest and the backs of your arms',
+    easy: 'Lower only a little, or do wall push-ups.', hard: 'Take three counts to lower.'
+  });
+
+  // ------------------------------------------------------------------ with dumbbells, only when she switches them on
+  add('dbsquat', 'Dumbbell squats', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 1, kit: true, slots: ['legs'], work: ['quads', 'glutes'], assist: ['hamstrings', 'abs', 'forearms'], reps: [8, 10, 12], pace: [1.7, 0.5],
+    load: { knee: 2, thighF: 2, buttock: 2, hip: 1, lowback: 1, wrist: 1 }, no: ['knees'], tips: { bp: 'Breathe out as you stand up. Never hold your breath.' },
+    steps: [['Stand with a dumbbell in each hand, arms by your sides.', 0], ['Push your hips back and bend your knees. Let the dumbbells hang.', 1], ['Breathe out, press through your heels and stand up.', 0]],
+    form: ['Your chest stays lifted', 'Your knees point the same way as your toes', 'The dumbbells hang straight down'],
+    wrong: ['Heels lifting and the back rounding'], feel: 'Your thighs and buttocks',
+    easy: 'Go less deep, or hold only one dumbbell at your chest.', hard: 'Pause at the bottom for two counts.'
+  });
+  add('dbdead', 'Dumbbell deadlifts', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 2, kit: true, slots: ['hips', 'back'], work: ['hamstrings', 'glutes'], assist: ['lowback', 'upperback', 'forearms'], reps: [8, 10, 12], pace: [2, 0.4],
+    load: { lowback: 2, thighB: 2, buttock: 2, hip: 1, wrist: 1 }, no: ['eyes'], tips: { bp: 'Breathe out as you stand up. Never hold your breath.', bones: 'Keep your back flat the whole time, and stop before it rounds.' },
+    steps: [['Stand tall, dumbbells in front of your thighs, knees soft.', 0], ['Push your hips back and slide the dumbbells down to your knees.', 1], ['Breathe out, squeeze your buttocks and stand up.', 0]],
+    form: ['The dumbbells stay close to your legs', 'Your back stays flat', 'You stop when your back wants to round'],
+    wrong: ['Rounding the back and reaching for the floor'], feel: 'The backs of your thighs and your buttocks',
+    easy: 'Stop above your knees.', hard: 'Take four counts on the way down.'
+  });
+  add('dbrow', 'Dumbbell rows', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 2, kit: true, slots: ['pull', 'back'], work: ['upperback', 'lats', 'biceps'], assist: ['lowback', 'forearms', 'delts'], reps: [8, 10, 12], loop: [1, 2], pace: [1.5, 0.5],
+    load: { lowback: 2, upperback: 2, arm: 2, shoulder: 1, wrist: 1, thighB: 1 }, no: ['eyes'],
+    steps: [['Stand with a dumbbell in each hand, palms facing in.', 0], ['Lean forward from your hips with a flat back. Let your arms hang.', 1], ['Pull your elbows up past your ribs, then lower slowly.', 2]],
+    form: ['Your back stays flat and still', 'Your elbows stay close to your ribs', 'Your shoulder blades squeeze together'],
+    wrong: ['Rounding the back and flaring the elbows out'], feel: 'Between your shoulder blades and down the sides of your back',
+    easy: 'Lean forward less.', hard: 'Hold the top for two counts.'
+  });
+  add('dbpress', 'Shoulder press', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 2, kit: true, slots: ['shoulder', 'push'], work: ['delts', 'triceps'], assist: ['traps', 'abs'], reps: [6, 8, 12], pace: [1.6, 0.3],
+    load: { shoulder: 3, arm: 2, neck: 1, wrist: 1, lowback: 1 }, no: ['bp'],
+    steps: [['Stand tall with the dumbbells just above your shoulders, palms forward.', 0], ['Breathe out and press them up until your arms are nearly straight.', 1], ['Lower slowly to your shoulders.', 0]],
+    form: ['Your ribs stay down', 'Your wrists stay straight', 'Your shoulders stay away from your ears'],
+    wrong: ['Leaning back and arching to get them up'], feel: 'Your shoulders and the backs of your arms',
+    easy: 'Press one arm at a time.', hard: 'Take three counts to lower.'
+  });
+  add('dbraise', 'Side raises', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 1, kit: true, slots: ['shoulder'], work: ['delts'], assist: ['traps', 'forearms'], reps: [6, 10, 12], pace: [1.7, 0.4],
+    load: { shoulder: 2, arm: 1, neck: 1, wrist: 1 },
+    steps: [['Stand tall with a dumbbell in each hand, palms facing in.', 0], ['Lift your arms out to the sides, no higher than your shoulders.', 1], ['Lower slowly, for a count of three.', 0]],
+    form: ['Your elbows stay a little bent', 'You stop at shoulder height', 'Your body stays still'],
+    wrong: ['Shrugging and swinging the dumbbells too high'], feel: 'The outsides of your shoulders',
+    easy: 'Lift only halfway, or use no dumbbells.', hard: 'Pause for a count at the top.'
+  });
+  add('dbkick', 'Triceps kickbacks', 'With dumbbells', {
+    kind: 'strength', pos: 'stand', level: 1, kit: true, slots: ['arms'], work: ['triceps'], assist: ['upperback', 'lowback'], reps: [6, 10, 12], loop: [1, 2], pace: [1.3, 0.5],
+    load: { arm: 2, lowback: 1, shoulder: 1, wrist: 1 }, no: ['eyes'],
+    steps: [['Stand with a dumbbell in each hand, palms facing in.', 0], ['Lean forward with a flat back, elbows bent beside your ribs.', 1], ['Straighten your arms behind you, then bend them again.', 2]],
+    form: ['Your upper arms stay still', 'Your back stays flat', 'You straighten fully, without a jerk'],
+    wrong: ['Letting the elbows drop and swinging the arms'], feel: 'The backs of your upper arms',
+    easy: 'Use one arm, with the other hand on your thigh.', hard: 'Hold the straight arm for two counts.'
+  });
+  add('dbchest', 'Floor chest press', 'With dumbbells', {
+    kind: 'strength', pos: 'floor', level: 1, kit: true, slots: ['push', 'chest'], work: ['pecs', 'triceps'], assist: ['delts', 'forearms'], reps: [8, 10, 12], pace: [1.7, 0.4],
+    load: { chest: 2, shoulder: 2, arm: 2, wrist: 1 }, tips: { bp: 'Breathe out as you press up. Never hold your breath.' },
+    steps: [['Lie on your back, knees bent, elbows on the mat, dumbbells above your elbows.', 0], ['Breathe out and press the dumbbells up over your chest.', 1], ['Lower slowly until your elbows touch the mat.', 0]],
+    form: ['Your wrists stay above your elbows', 'Your lower back stays relaxed on the mat', 'The dumbbells move together'],
+    wrong: ['Dropping the elbows onto the floor'], feel: 'Your chest and the backs of your arms',
+    easy: 'Press one arm at a time.', hard: 'Pause with your elbows just above the mat.'
+  });
+
+  // Standing always puts some weight on the feet, so a painful foot means moves on the mat only
+  for (const id in Y.Guide) { const g = Y.Guide[id]; if (g.pos === 'stand' && id !== 'breath' && !g.load.foot) g.load.foot = 1; }
 
   // One-sided moves are written for the "left" version, and most areas then work on the left.
   // These are the exceptions: R = the right one does the work, B = both do about the same.
@@ -525,14 +547,15 @@
     lowlunge: { hip: 'R', buttock: 'R', thighF: 'B', knee: 'R' }, quadstretch: { foot: 'R' }, calfwall: { calf: 'R', foot: 'R', thighB: 'R' },
     warrior2: { groin: 'B', shoulder: 'B', foot: 'B' }, warrior1: { hip: 'B', calf: 'R', shoulder: 'B', foot: 'B' }, triangle: { shoulder: 'B', foot: 'B' },
     tree: { foot: 'R', hip: 'R', calf: 'R', knee: 'R' }, warrior3: { buttock: 'B', thighB: 'R', foot: 'R', hip: 'R', knee: 'R', shoulder: 'B' },
-    sidelift: { hip: 'B', buttock: 'B', foot: 'R', knee: 'R' }, backlift: { foot: 'R' }, birddog: { wrist: 'R', shoulder: 'B', buttock: 'R', hip: 'B' },
+    sidelift: { hip: 'B', buttock: 'B', foot: 'R', knee: 'R' }, lunge: { foot: 'B', hip: 'B', knee: 'B', thighF: 'B' }, birddog: { wrist: 'R', shoulder: 'B', buttock: 'R', hip: 'B' },
     clam: { shoulder: 'R' }, sideplank: { shoulder: 'R', arm: 'R', hip: 'R', knee: 'R' }
   };
   for (const id in Y.Guide) Y.Guide[id].uses = USES[id] || {};
 
   // ------------------------------------------------------------------ words used around the app
-  Y.POS = { chair: 'On a chair', stand: 'Standing', kneel: 'On all fours', floor: 'On the mat' };
-  Y.where = id => id === 'lowlunge' || id === 'child' ? 'Kneeling' : Y.POS[Y.Guide[id].pos];
+  Y.POS = { stand: 'Standing', kneel: 'On all fours', floor: 'On the mat' };
+  Y.where = id => id === 'lowlunge' || id === 'child' || id === 'kneepush' ? 'Kneeling' : Y.POS[Y.Guide[id].pos];
+  Y.KIT = 'Start light, such as 1 to 2 kg (2 to 5 lb) in each hand. The last two lifts should feel hard but steady. When they feel easy, go a little heavier. Leave a day between strength days.';
   Y.KIND = { strength: 'Strength', stretch: 'Flexibility', mobility: 'Gentle movement', balance: 'Balance', rest: 'Rest' };
   Y.CARE = { // health conditions she can switch on, what changes, and how to say it in a sentence
     knees: ['Knee arthritis or a new knee', 'Leaves out kneeling and deep knee bends', 'you have knee arthritis or a new knee'],

@@ -1,16 +1,18 @@
 /* planner.js: builds today's session from what is sore, her goal, the time she has and what she needs to avoid.
-   ctx: { goal:'both|strength|flex|ease', mins:10|20|30, sore:{kneeL:1…3}, care:[…], floor:true, level:0…2, log:[…], day:'2026-01-31', shuffle:0, hide:[…] }
+   ctx: { goal:'both|strength|flex|ease', mins:10|20|30, sore:{kneeL:1…3}, care:[…], floor:true, level:0…2, log:[…], day:'2026-01-31', shuffle:0, hide:[…],
+          weights:false (she has dumbbells out), open:{hipL:true} (sore areas she wants opened up, not only spared) }
 
    The rule for sore areas (load is how much a move asks of an area, 1 to 3):
      a little sore   leaves out moves that ask a lot of it (3)
      quite sore      also leaves out moves that ask a medium amount (2)
-     painful         leaves out everything that uses it at all (1)                              */
+     painful         leaves out everything that uses it at all (1)
+     “open it up”    for a little or quite sore: also lets in stretches that ease the area, up to a medium load, and gives it more time                              */
 (function () {
   'use strict';
   const Y = globalThis.Y, { Guide, Moves } = Y, { NAMES, ZONES } = Y.Muscles;
   const P = Y.Planner = {};
-  const SEC = P.SEC = { set: 7, shift: 12, side: 6, rest: 15 };     // seconds to get set, to change position, to change sides, between rounds
-  const RANK = { stand: 1, chair: 2, kneel: 3, floor: 4 };           // one trip down to the mat, never up and down again
+  const SEC = P.SEC = { set: 4, shift: 9, side: 6, rest: 15, grab: 5 };     // seconds to get set, to change position, to change sides, between rounds, to pick up dumbbells
+  const RANK = { stand: 1, kneel: 3, floor: 4 };           // one trip down to the mat, never up and down again
 
   // ---------------------------------------------------------------- words for areas
   const SAY = {
@@ -36,14 +38,19 @@
 
   // ---------------------------------------------------------------- what is allowed
   P.cap = level => level < 0.5 ? 1 : level < 1.5 ? 2 : 3;
+  // the sore areas she wants opened up; never a painful one
+  const opened = P.opened = (c, lv) => { const o = {}; lv = lv || levels(c.sore); for (const z in c.open || {}) if (c.open[z] && c.sore[z] > 0 && lv[base(z)] < 3) o[base(z)] = true; return o; };
+  const opens = (id, z) => (Guide[id].kind === 'stretch' || Guide[id].kind === 'mobility') && (Guide[id].help[z] || 0) >= 2;
+  P.canOpen = z => Object.keys(Guide).some(id => opens(id, z) && !(Guide[id].load[z] >= 3));
   // null when the move is fine today, otherwise why it is left out
   const blocked = P.blocked = (id, c, lv) => {
-    const g = Guide[id]; lv = lv || levels(c.sore);
-    for (const z in lv) if ((g.load[z] || 0) >= 4 - lv[z]) return { type: 'sore', key: z, load: g.load[z] };
+    const g = Guide[id]; lv = lv || levels(c.sore); const op = opened(c, lv);
+    for (const z in lv) if ((g.load[z] || 0) >= (op[z] && opens(id, z) ? 3 : 4 - lv[z])) return { type: 'sore', key: z, load: g.load[z] };
     const k = (c.care || []).find(q => g.no.includes(q)); if (k) return { type: 'care', key: k };
+    if (g.kit && (!c.weights || c.goal === 'ease' || c.goal === 'flex')) return { type: 'kit' };
     if (c.floor === false && RANK[g.pos] > 2) return { type: 'floor' };
     if (c.hide && c.hide.includes(id)) return { type: 'hide' };
-    if (c.goal === 'ease' && (g.level > 1 || (g.kind === 'strength' && !Object.keys(lv).some(z => g.help[z] >= 2)))) return { type: 'gentle' };
+    if (c.goal === 'ease' && (g.level > 1 || g.brisk || (g.kind === 'strength' && !Object.keys(lv).some(z => g.help[z] >= 2)))) return { type: 'gentle' };
     if (g.level > P.cap(c.level || 0)) return { type: 'level' };
     return null;
   };
@@ -60,8 +67,9 @@
   };
   const dose = (id, c, lv, part) => {
     const g = Guide[id]; let i = Math.round(c.level || 0), eased = null;
-    for (const z in lv) if (g.load[z] >= 1 && i > 0) { i = Math.max(0, i - 1); eased = z; break; }
-    const it = { id, part, sets: 1, sides: !!Moves[id].sides, known: (c.log || []).filter(l => l.ids.includes(id)).length >= 3 }; if (g.reps) it.reps = part === 'warm' ? g.reps[0] : g.reps[i]; else it.hold = g.hold[part === 'close' ? { 10: 0, 20: Math.min(i, 1) }[c.mins] ?? i : i];
+    const op = opened(c, lv); if (Object.keys(op).some(z => opens(id, z))) i = Math.min(2, i + 1);   // opening up takes a longer hold
+    else for (const z in lv) if (g.load[z] >= 1 && i > 0) { i = Math.max(0, i - 1); eased = z; break; }
+    const it = { id, part, sets: 1, sides: !!Moves[id].sides, known: (c.log || []).filter(l => l.ids.includes(id)).length >= 1 }; if (g.reps) it.reps = part === 'warm' ? g.reps[0] : g.reps[i]; else it.hold = g.hold[part === 'close' ? { 10: 0, 20: Math.min(i, 1) }[c.mins] ?? i : i];
     if (eased) it.eased = eased; return it;
   };
 
@@ -74,6 +82,8 @@
     if (req.zone) s += (g.help[req.zone] || 0) * 2;
     for (const m of g.work) s -= (st.worked[m] || 0) * 0.5; for (const m of g.stretch) s -= (st.stretched[m] || 0) * 0.45;
     if (g.level === P.cap(c.level || 0)) s += 0.4;
+    if (g.kit) s += (st.kits || 0) < (c.goal === 'strength' ? 6 : 4) ? 1.8 : -1.5;   // dumbbells lead when she wants them, but it stays yoga
+    for (const z in st.op || {}) if (opens(id, z)) s += 0.8;
     if (st.last[0] && st.last[0].has(id)) s -= 0.9; if (st.last[1] && st.last[1].has(id)) s -= 0.4;
     if (req.pos && g.pos !== req.pos) s -= 1.2;
     return s + st.jit(id);
@@ -89,7 +99,7 @@
     return best;
   }
 
-  const S = slot => ({ slot, kinds: ['strength', 'balance'] }), X = slot => ({ slot, kinds: ['stretch', 'mobility'] });
+  const S = slot => ({ slot, kinds: slot === 'core' ? ['strength', 'balance', 'mobility'] : ['strength', 'balance'] }), X = slot => ({ slot, kinds: ['stretch', 'mobility'] });
   const WANT = {
     strength: [S('legs'), S('push'), S('hips'), S('pull'), S('core'), S('ankle'), S('back'), S('legs'), S('shoulder'), S('hips'), S('side'), S('arms'), S('balance'), S('core'), S('inner'), S('push')],
     flex: [X('hams'), X('hips'), X('chest'), X('twist'), X('calves'), X('front'), X('shoulders'), X('side'), X('inner'), X('spine'), X('hips'), X('back'), X('neck'), X('hams'), X('wrist'), X('shoulders')],
@@ -97,27 +107,31 @@
     ease: [X('spine'), X('shoulders'), X('hips'), X('neck'), X('twist'), X('hams'), X('chest'), X('ankle'), X('calves'), X('inner'), X('wrist'), X('cool'), X('shoulders'), X('hips')]
   };
   const SHAPE = { 10: { warm: 2, main: 5, cool: 1, relief: 2 }, 20: { warm: 3, main: 9, cool: 2, relief: 3 }, 30: { warm: 4, main: 12, cool: 3, relief: 4 } };
-  const PRIOR = { sitstand: 0.8, bridge: 0.3, wallpush: 0.3, towelrow: 0.3, hamstrap: 0.2 };   // the moves that do most for everyday life
+  const PRIOR = { squat: 0.5, hinge: 0.2, bridge: 0.3, wallpush: 0.3, towelrow: 0.3, hamstrap: 0.2 };   // the moves that do most for everyday life
 
   P.build = function (c) {
     const lv = levels(c.sore), goal = WANT[c.goal] ? c.goal : 'both', mins = SHAPE[c.mins] ? c.mins : 20, shape = { ...SHAPE[mins] }, target = mins * 60, ease = goal === 'ease'; c = { ...c, goal, mins };
     if (lv.chest === 3) return { stop: 'chest', items: [], left: [], total: 0, title: '', zones: ['chest'], goal, mins };
     if (goal === 'strength') shape.main = { 10: 5, 20: 7, 30: 9 }[mins];   // fewer moves, more rounds
     const roll = rng([c.day, goal, mins, c.shuffle || 0, Object.keys(lv).join()].join('|')), noise = {}; for (const id in Guide) noise[id] = roll() * 1.1 + (PRIOR[id] || 0);
-    const st = { lv, used: new Set(), worked: {}, stretched: {}, jit: id => noise[id], last: (c.log || []).slice(-2).reverse().map(l => new Set(l.ids)) };
+    const op = opened(c, lv), st = { lv, op, kits: 0, used: new Set(), worked: {}, stretched: {}, jit: id => noise[id], last: (c.log || []).slice(-2).reverse().map(l => new Set(l.ids)) };
     for (const l of c.log || []) if (P.daysBetween(l.day, c.day) < 7) for (const id of l.ids) if (Guide[id]) { for (const m of Guide[id].work) st.worked[m] = (st.worked[m] || 0) + 0.25; for (const m of Guide[id].stretch) st.stretched[m] = (st.stretched[m] || 0) + 0.2; } // balance the week
     const parts = { warm: [], main: [], cool: [], close: [] }, left = new Map(), all = () => [...parts.warm, ...parts.main, ...parts.cool, ...parts.close];
-    const take = (id, part) => { const it = dose(id, c, lv, part), g = Guide[id]; st.used.add(id); for (const m of g.work) st.worked[m] = (st.worked[m] || 0) + 1; for (const m of g.stretch) st.stretched[m] = (st.stretched[m] || 0) + 1; parts[part].push(it); return it; };
+    const take = (id, part) => { const it = dose(id, c, lv, part), g = Guide[id]; st.used.add(id); if (g.kit) st.kits++; for (const m of g.work) st.worked[m] = (st.worked[m] || 0) + 1; for (const m of g.stretch) st.stretched[m] = (st.stretched[m] || 0) + 1; parts[part].push(it); return it; };
     // the move she would have had without the sore area is noted, with the reason
     const ask = (req, part) => {
       const ideal = Object.keys(lv).length ? pick(req, c, st, false) : null, why = ideal && blocked(ideal, c, lv), id = pick(req, c, st); if (why && why.type === 'sore' && !left.has(ideal)) left.set(ideal, why.key);
       if (!id) return null; const it = take(id, part); if (why && why.type === 'sore') { it.instead = ideal; it.spare = why.key; } return it;
     };
-    const time = () => { const a = all(); return a.reduce((t, it) => t + seconds(it), 0) + ['kneel', 'floor'].filter(p => a.some(it => Guide[it.id].pos === p)).length * SEC.shift; };
+    const time = () => { const a = all(); return a.reduce((t, it) => t + seconds(it), 0) + ['kneel', 'floor'].filter(p => a.some(it => Guide[it.id].pos === p)).length * SEC.shift + (st.kits ? 2 * SEC.grab : 0); };
 
-    // 1. warm up on a chair or on her feet
+    // 1. warm up on her feet
     for (let i = 0; i < shape.warm; i++) ask({ slot: 'warm', kinds: ['mobility', 'stretch'], max: 2 }, 'warm');
     const reserve = shape.cool * 60 + 66;
+
+    // 2a. the areas to open up: a few good stretches each, the best ones first
+    const wide = Object.keys(op).sort((a, b) => lv[b] - lv[a]), most = { 10: 2, 20: 4, 30: 6 }[mins]; let k0 = 0;
+    for (let k = 0; k < 3; k++) for (const z of wide) if (k0 < most && time() + reserve < target - 40) { const id = pick({ zone: z, kinds: ['stretch', 'mobility'] }, c, st); if (id) { const it = take(id, 'main'); it.relief = z; it.opens = true; k0++; } }
 
     // 2. something kind for each sore area, worst first
     const zones = Object.keys(lv).sort((a, b) => lv[b] - lv[a]); let n = 0;
@@ -129,21 +143,24 @@
     // 3. the main part: one move for each kind of strength or stretch
     const want = WANT[goal].slice(), room = () => time() + (parts.close.length ? 0 : reserve) < target - 40;
     while (want.length && parts.main.length < shape.main && room()) ask(want.shift(), 'main');
-    const down = parts.main.some(it => RANK[Guide[it.id].pos] > 2), mat = c.floor !== false && (down || mins > 10);
+    const mat = c.floor !== false;
+    if (!parts.main.length && !parts.warm.length) return { stop: 'none', items: [], left: [], total: 0, title: '', zones: Object.keys(lv), goal, mins };   // nothing is kind enough today
 
     // 4. cool down: stretch what worked, then rest
-    const cool = mat ? { pos: 'floor', min: parts.main.some(it => Guide[it.id].pos === 'floor') ? 4 : 3 } : { pos: 'chair', max: 2 };
+    const cool = mat ? { pos: 'floor', min: parts.main.some(it => Guide[it.id].pos === 'floor') ? 4 : 3 } : { pos: 'stand', max: 1 };
     for (let i = 0; i < shape.cool; i++) ask({ slot: 'cool', kinds: ['stretch', 'mobility'], ...cool }, 'cool') || ask({ kinds: ['stretch'], ...cool }, 'cool');
     take((lv.calf || lv.foot) && mat && !blocked('legswall', c, lv) ? 'legswall' : mat ? 'rest' : 'breath', 'close');
 
     // 5. fit the time: more rounds first, then more moves, then a trim
     const soft = it => { const k = Guide[it.id].kind; return k === 'stretch' || k === 'mobility'; }, lead = goal === 'flex' || ease ? soft : it => !soft(it);
     const rounds = parts.main.filter(lead).concat(goal === 'strength' ? [] : parts.main.filter(it => !lead(it)));
-    for (const top of [2, 3]) { for (const it of rounds) { if (it.sets >= top || (it.relief && lv[it.relief] === 3)) continue; it.sets++; if (time() > target + 25) it.sets--; } if (top === 2) while (want.length && room()) { const it = ask(want.shift(), 'main'); if (it && time() > target + 45) { parts.main.pop(); st.used.delete(it.id); } } }
-    while (time() > target + 50) { const it = parts.main.slice().reverse().find(q => q.sets > 1); if (it) { it.sets--; continue; } const k = parts.main.map(q => !q.relief).lastIndexOf(true); if (k < 0 || parts.main.length < 3) { if (parts.cool.length > 1) { parts.cool.pop(); continue; } break; } parts.main.splice(k, 1); }
+    for (const top of [2, 3]) { for (const it of rounds) { if (it.sets >= top || (it.relief && lv[it.relief] === 3)) continue; it.sets++; if (time() > target + 25) it.sets--; } if (top === 2) while (want.length && room()) { const it = ask(want.shift(), 'main'); if (it && time() > target + 45) { parts.main.pop(); st.used.delete(it.id); if (Guide[it.id].kit) st.kits--; } } }
+    while (time() > target + 50) { const it = parts.main.slice().reverse().find(q => q.sets > 1); if (it) { it.sets--; continue; } const k = parts.main.map(q => !q.relief).lastIndexOf(true); if (k < 0 || parts.main.length < 3) { if (parts.cool.length > 1) { parts.cool.pop(); continue; } if (parts.main.length > 2) { parts.main.pop(); continue; } break; } parts.main.splice(k, 1); }
 
     // 6. put them in an order that goes down to the mat only once
-    const rank = it => RANK[Guide[it.id].pos]; parts.warm.sort((a, b) => (rank(b) === 2) - (rank(a) === 2)); parts.main = spread(parts.main.map((it, i) => [it, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0])); parts.cool.sort((a, b) => rank(a) - rank(b));
+    const rank = it => RANK[Guide[it.id].pos]; parts.warm.sort((a, b) => rank(a) - rank(b)); const kit = it => Guide[it.id].kit ? (Guide[it.id].pos === 'floor' ? -1 : 1) : 0;   // the dumbbell moves sit together: last on her feet, first on her back
+    parts.main = spread(parts.main.map((it, i) => [it, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || kit(a[0]) - kit(b[0]) || a[1] - b[1]).map(x => x[0])); parts.cool.sort((a, b) => rank(a) - rank(b));
+    if (!parts.warm.length && parts.main.length) { const low = rank(parts.main[0]), i = Math.max(0, parts.main.findIndex(it => rank(it) === low && soft(it) && it.sets === 1)), it = parts.main.splice(i, 1)[0]; it.part = 'warm'; parts.warm.push(it); }   // no standing today: the gentlest first move warms her up
     const deep = Math.max(0, ...parts.main.map(rank)); if (parts.cool.some(it => rank(it) < deep)) { for (const it of parts.cool) if (rank(it) < deep) { it.part = 'main'; parts.main.push(it); } parts.cool = parts.cool.filter(it => it.part === 'cool'); parts.main = parts.main.map((it, i) => [it, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]); }
     const items = all(); for (const it of items) finish(it, c, lv);
     const plan = { items, left: [...left].filter(([id]) => !st.used.has(id)).map(([id, zone]) => ({ id, zone })), goal, mins, zones }; plan.total = P.total(plan); plan.title = title(c, lv); return plan;
@@ -151,7 +168,7 @@
   // inside each position, avoid two moves for the same muscles back to back
   function spread(a) {
     const out = []; a = a.slice();
-    while (a.length) { const p = out[out.length - 1], here = Guide[a[0].id].pos; let k = 0; if (p) { const same = i => Guide[a[i].id].work.some(m => Guide[p.id].work.includes(m)); while (k < a.length - 1 && Guide[a[k].id].pos === here && same(k)) k++; if (Guide[a[k].id].pos !== here || same(k)) k = 0; } out.push(a.splice(k, 1)[0]); }
+    while (a.length) { const p = out[out.length - 1], spot = i => Guide[i.id].pos + !!Guide[i.id].kit, here = spot(a[0]); let k = 0; if (p) { const same = i => Guide[a[i].id].work.some(m => Guide[p.id].work.includes(m)); while (k < a.length - 1 && spot(a[k]) === here && same(k)) k++; if (spot(a[k]) !== here || same(k)) k = 0; } out.push(a.splice(k, 1)[0]); }
     return out;
   }
   function finish(it, c, lv) {
@@ -160,7 +177,7 @@
   }
   P.why = (it, c) => {
     const g = Guide[it.id], name = a => list(a.map(z => P.your(z, c.sore)));
-    if (it.eases.length) return (g.kind === 'strength' || g.kind === 'balance' ? 'Supports ' : 'Eases ') + name(it.eases);
+    if (it.eases.length) return it.opens || it.eases.some(z => opened(c)[z] && opens(it.id, z)) ? 'Opens ' + name(it.eases) : (g.kind === 'strength' || g.kind === 'balance' ? 'Supports ' : 'Eases ') + name(it.eases);
     if (it.instead) return `In place of ${lower(Guide[it.instead].name)}, to spare ${name([it.spare])}`;
     return P.purpose(it.id);
   };
@@ -168,13 +185,13 @@
   function title(c, lv) {
     const z = Object.keys(lv).sort((a, b) => lv[b] - lv[a]).slice(0, 2), spare = list(z.map(k => P.your(k, c.sore))).replace(/ and your /, ' and ');
     if (c.goal === 'ease') return z.length ? `Relief for ${spare}` : 'Gentle and easy';
-    const t = { strength: 'Full-body strength', flex: 'Full-body flexibility', both: 'Strength and flexibility' }[c.goal]; return z.length ? `${t}, easy on ${spare}` : t;
+    const t = { strength: 'Full-body strength', flex: 'Full-body flexibility', both: 'Strength and flexibility' }[c.goal]; const op = z.filter(k => opened(c, lv)[k]); if (op.length) return `${t}, opening ${list(op.map(k => P.your(k, c.sore))).replace(/ and your /, ' and ')}`; return z.length ? `${t}, easy on ${spare}` : t;
   }
-  P.total = plan => { let t = 0, pos = null; for (const it of plan.items) { const p = Guide[it.id].pos; t += seconds(it) + (pos && RANK[p] > 2 && p !== pos ? SEC.shift : 0); pos = p; } return t; };
+  P.total = plan => { let t = 0, pos = null, kit = false; for (const it of plan.items) { const p = Guide[it.id].pos; t += seconds(it) + (pos && RANK[p] > 2 && p !== pos ? SEC.shift : 0) + (kit !== !!Guide[it.id].kit ? SEC.grab : 0); pos = p; kit = !!Guide[it.id].kit; } return t; };
   P.moved = (a, b) => !!a && Guide[a].pos !== Guide[b].pos;
 
   // ---------------------------------------------------------------- changing a session
-  const again = (plan, c) => ({ lv: levels(c.sore), used: new Set(plan.items.map(i => i.id)), worked: {}, stretched: {}, last: [], jit: () => 0 });
+  const again = (plan, c) => ({ lv: levels(c.sore), used: new Set(plan.items.map(i => i.id)), worked: {}, stretched: {}, last: [], jit: () => 0, op: opened(c), kits: plan.items.filter(i => Guide[i.id].kit).length });
   // Up to n moves that could take the place of item i, best first
   P.options = (plan, i, c, n = 4, gentler = false) => {
     const it = plan.items[i], g = Guide[it.id], st = again(plan, c), out = [];
@@ -236,7 +253,7 @@
   // ---------------------------------------------------------------- advice for each area: [what changes today, when to see a doctor]
   P.ADVICE = {
     neck: ['No long holds with the head low, and nothing that asks the neck to work hard.', 'Get help today if you also have a fever, a bad headache, or numb or weak arms.'],
-    shoulder: ['No hard pressing or long arm holds. Slow circles and easy stretches instead.', 'Get help today if you can’t move the arm, it has changed shape, or it started with a fall.'],
+    shoulder: ['No hard pressing or long arm holds. Easy stretches instead.', 'Get help today if you can’t move the arm, it has changed shape, or it started with a fall.'],
     chest: ['No pressing. Easy opening stretches only.', 'Chest pain that is tight or heavy, spreads, or comes with sweating, sickness or breathlessness is an emergency.'],
     upperback: ['No heavy pulling. Gentle rounding, opening and turning instead.', 'Get help today if it came on suddenly with chest pain or breathlessness, or after a fall.'],
     lowback: ['No long bends or strong back work. Small, easy movements usually help.', 'Get help at once if you have numbness between your legs or in both legs, or trouble with your bladder or bowels.'],

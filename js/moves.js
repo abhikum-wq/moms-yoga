@@ -1,7 +1,7 @@
 /* moves.js: the key positions of every exercise, as pose descriptions (see pose.js for the words used).
    Each exercise is written for the LEFT side; one-sided ones are mirrored for the right.
      frames  the key positions, in order            mat    'z' (along her), 'x' (across) or 'none'
-     props   chair [x,z,turn], wall, cushion…       held   strap, towel or bottles
+     props   wall, cushion, block                   held   strap, towel or dumbbells
      view    camera [turn, height]                  bad    a common mistake, shown as "not like this" */
 (function () {
   'use strict';
@@ -13,41 +13,29 @@
   const palms = (x, z, o) => m({ w: [x, 3, z], f: [0.05, 0, 1], p: [0, -1, 0], el: [0.3, 0.05, -1] }, o); // hands flat on the mat
   const thigh = (t, o) => m({ on: 'leg', w: at(F.leg, t, 8.4, 0.5), f: [-0.12, -0.12, 1], p: [0, -1, -0.1], el: [0.7, -0.5, -0.7] }, o); // hands on thighs
   const hang = m({}, { d: [0.17, -1, 0.05], e: 0.985 });
+  const HANG_R = { d: [-0.17, -1, 0.05], e: 0.985 };
+  const waist = { on: 'pelvis', w: [19, 97, 4], fc: [-0.4, -0.8, 0.4], pc: [-1, 0, -0.3], elc: [1, 0.2, -0.6] };     // hands on the hips, wherever they go
+  const onWall = (y, z, o) => m({ w: [16, y, z], f: [0, 1, 0.1], p: [0, 0, 1], el: [0.6, -1, -0.2] }, o);           // palms on a wall in front
+  const reach = { d: [0.14, 1, 0.02], e: 0.985, pc: [-1, 0, 0] };
   const onHips = { w: [17.5, 99, 5], f: [-0.8, -0.35, 0.5], p: [-0.6, 0, -0.6], el: [1, 0, -0.5] };
-  const chairTop = (z, o) => m({ w: [15, 90, z], f: [0, -0.35, 1], p: [0, -1, -0.3], el: [0.6, -0.6, -0.5] }, o); // hands on the top of a chair back
   const heart = { d: [-0.5, -0.5, 0.7], e: 0.575, fc: [0, 1, 0.2], pc: [-1, 0, 0], elc: [1, -0.7, -0.1] };         // palms together at the heart
 
   const stand = o => m({ hip: [0, 86.2, 0], legs: { foot: [8.5, 0, 5] }, arms: hang }, o);
-  const sit = o => m({ hip: [0, 53.6, -4], rot: [-2, 0, 0], spine: [2, 2, 0, 0], legs: { foot: [9.5, 35, 4] }, arms: thigh(0.66) }, o); // on a chair
   const quad = o => m({ hip: [0, 44.9, 0], rot: [83, 0, 0], neck: [-6, 0, 0], arms: palms(16.5, 44.5), legs: { w: [9.5, 4.6, -38.8], kn: [0, -1, 0.95], ...TOP } }, o); // all fours
   const back = o => m({ hip: [0, 11.4, 0], rot: [-90, 0, 0], neck: [5, 0, 0], arms: { w: [25, 3.2, 1], f: [0.12, 0, 1], p: [0, -1, 0], el: [1, 0.2, -0.2] }, legs: { foot: [9, 35, 2] } }, o); // on her back, knees bent
   const front = o => m({ hip: [0, 10.8, 0], rot: [90, 0, 0], arms: { d: [0.24, -1, 0.1], e: 0.98, pc: [0, 0, 1] }, legs: { w: [9, 5, -78.2], kn: [0, -1, 0], ...TOP } }, o); // face down
-  const CHAIR = [0, -2, 0], BEHIND = [0, 46, 0], BESIDE = [-47, 0, -90];
   const cactus = { d: [0.755, 0.656, -0.02], e: 0.71, elc: [0.66, -0.75, 0], fc: [0, 1, 0], pc: [0, 0, 1] };
 
   Y.Moves = {
     // ============================================================ breath, warm-up and relief
     breath: {
-      props: { chair: CHAIR }, mat: 'none', view: [24, 7], zoom: 1.12,
-      frames: [sit({ armL: { on: 'spine', w: [9, 104, 11.5], fc: [-1, 0.1, 0.12], pc: [0, 0, -1], elc: [1, -0.6, -0.4] }, armR: { on: 'chest', w: [-7, 119, 12.5], fc: [1, 0.35, 0.1], pc: [0, 0, -1], elc: [-1, -0.7, -0.2] } })]
-    },
-    mountain: {
-      view: [28, 8],
-      frames: [stand({ arms: { d: [0.24, -1, 0.02], e: 0.99, pc: [-0.3, 0, 1] } }), stand({ spine: [-3, -4, 0, 0], neck: [-3, 0, 0], arms: { d: [0.14, 1, 0.02], e: 0.985, pc: [-1, 0, 0] } })],
-      bad: stand({ rot: [6, 0, 0], spine: [-10, 22, 0, 0], neck: [6, 0, 0], arms: { d: [0.2, -1, 0.16], e: 0.97, pc: [-0.6, 0, -0.8] } })
-    },
-    shoulderrolls: {
-      props: { chair: CHAIR }, mat: 'none', view: [52, 8], zoom: 1.12,
-      frames: [sit({ arms: thigh(0.6) }), sit({ arms: thigh(0.5, { sh: 18 }), neck: [-2, 0, 0] }), sit({ spine: [-2, -7, 0, 0], arms: thigh(0.5, { sh: -4, el: [0.35, -0.4, -1] }) })]
+      mat: 'none', view: [24, 7],
+      frames: [stand({ armL: { on: 'spine', w: [9, 104, 11.5], fc: [-1, 0.1, 0.12], pc: [0, 0, -1], elc: [1, -0.6, -0.4] }, armR: { on: 'chest', w: [-7, 119, 12.5], fc: [1, 0.35, 0.1], pc: [0, 0, -1], elc: [-1, -0.7, -0.2] } })]
     },
     neckstretch: {
-      props: { chair: CHAIR }, mat: 'none', view: [-16, 6], zoom: 1.12, sides: true,
-      frames: [sit({}), sit({ neck: [2, 0, -32] }), sit({ neck: [18, 30, -18] })],
-      bad: sit({ neck: [2, 0, -30], spine: [2, 6, -16, 0], arms: thigh(0.46, { sh: 12 }) })
-    },
-    chaircat: {
-      props: { chair: CHAIR }, mat: 'none', view: [98, 7], zoom: 1.05,
-      frames: [sit({ arms: thigh(0.66) }), sit({ rot: [24, 0, 0], spine: [-16, -18, 0, 0], neck: [-13, 0, 0], arms: thigh(0.62, { el: [0.4, -0.4, -1] }) }), sit({ rot: [-14, 0, 0], spine: [24, 28, 0, 0], neck: [26, 0, 0], arms: thigh(0.86) })]
+      mat: 'none', view: [-16, 6], sides: true,
+      frames: [stand({}), stand({ neck: [2, 0, -32] }), stand({ neck: [18, 30, -18] })],
+      bad: stand({ neck: [2, 0, -30], spine: [2, 6, -16, 0], arms: m({}, { ...hang, sh: 12 }) })
     },
     catcow: {
       view: [68, 8],
@@ -70,16 +58,98 @@
         back({ hip: [0, 14.8, 0], rot: [-90, 0, 0, -24], spine: [0, 0, 0, 24], arms: { d: [1, 0.02, -0.02], e: 0.98, p: [0, 1, 0] }, legR: { w: [-15, 9, 34], toe: [-0.75, 0, 0.7], up: [-0.6, 0.7, -0.4], kn: [-0.9, 0.42, 0] }, legL: { w: [15, 9.4, 34], toe: [-0.7, -0.05, 0.7], up: [-0.4, 0.9, -0.2], kn: [-0.8, 0.8, 0] } })]
     },
     wrists: {
-      props: { chair: CHAIR }, mat: 'none', view: [40, 8], zoom: 1.15,
-      frames: [sit({ arms: heart }), sit({ arms: { d: [-0.42, -0.7, 0.56], e: 0.66, fc: [0, 1, 0.16], pc: [-1, 0, 0], elc: [1, 0, -0.1] } }), sit({ arms: { d: [-0.5, -0.36, 0.76], e: 0.58, fc: [0, -1, 0.25], pc: [1, 0, 0], elc: [1, 0.05, -0.2] } })]
-    },
-    ankles: {
-      props: { chair: CHAIR }, mat: 'none', view: [62, 7], sides: true,
-      frames: [sit({ legL: { w: [9.5, 20, 60], kn: [0, 1, 0.4], flex: 0 } }), sit({ legL: { w: [9.5, 20, 60], kn: [0, 1, 0.4], flex: 26 } }), sit({ legL: { w: [9.5, 20, 60], kn: [0, 1, 0.4], flex: -18 } })]
+      mat: 'none', view: [40, 8],
+      frames: [stand({ arms: heart }), stand({ arms: { d: [-0.42, -0.7, 0.56], e: 0.66, fc: [0, 1, 0.16], pc: [-1, 0, 0], elc: [1, 0, -0.1] } }), stand({ arms: { d: [-0.5, -0.36, 0.76], e: 0.58, fc: [0, -1, 0.25], pc: [1, 0, 0], elc: [1, 0.05, -0.2] } })]
     },
     rest: {
       view: [58, 20], props: { cushion: [0, 6, 33, 26, 6, 10] },
       frames: [back({ neck: [3, 0, 0], legs: { w: [15, 8.2, 74], kn: [0, 1, 0], toe: [0.45, 0.85, 0.35], up: [0.2, 0.35, -1] }, arms: { w: [36, 3.4, -4], f: [0.3, 0.05, 1], p: [0.1, 1, 0], el: [1, 0.5, 0] } })]
+    },
+
+    // ============================================================ standing warm-ups that get the whole body moving
+    armsweeps: {
+      mat: 'none', view: [28, 8],
+      frames: [stand({ arms: { d: [-0.1, 0.02, 1], e: 0.97, pc: [-1, 0, 0] } }), stand({ spine: [-3, -9, 0, 0], neck: [-3, 0, 0], arms: { d: [1, 0.12, -0.22], e: 0.98, pc: [0, 0.1, 1] } })],
+      bad: stand({ rot: [-8, 0, 0], spine: [-18, -8, 0, 0], neck: [-22, 0, 0], arms: { d: [1, 0.35, -0.2], e: 0.96, pc: [0, 0.1, 1], sh: 18 } })
+    },
+    torsoturn: {
+      mat: 'none', view: [18, 10],
+      frames: [stand({ legs: { foot: [13, 0, 8] }, arms: { d: [1, 0, 0.05], e: 0.975, pc: [0, -1, 0] } }), stand({ rot: [0, 12, 0], spine: [0, -2, 0, 46], neck: [0, 12, 0], legs: { foot: [13, 0, 8] }, arms: { d: [1, 0, 0.05], e: 0.975, pc: [0, -1, 0] } }), stand({ rot: [0, -12, 0], spine: [0, -2, 0, -46], neck: [0, -12, 0], legs: { foot: [13, 0, 8] }, arms: { d: [1, 0, 0.05], e: 0.975, pc: [0, -1, 0] } })]
+    },
+    halfsun: {
+      view: [68, 8],
+      frames: [stand({}), stand({ spine: [-3, -4, 0, 0], neck: [-3, 0, 0], arms: reach }), { hip: [0, 83, -23], rot: [80, 0, 0], spine: [-3, -6, 0, 0], neck: [-8, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0.04, -1, -0.12], e: 0.93, el: [0.8, 0, -0.6], p: [0, 0, -1] } }],
+      bad: { hip: [0, 84, -14], rot: [58, 0, 0], spine: [34, 36, 0, 0], neck: [26, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0.04, -1, 0.1], e: 0.96, p: [0, 0, -1] } }
+    },
+    squatreach: {
+      mat: 'none', view: [52, 8],
+      frames: [stand({ legs: { foot: [12, 0, 14] } }), { hip: [0, 57, -25], rot: [40, 0, 0], spine: [-4, -6, 0, 0], neck: [-16, 0, 0], legs: { foot: [12, 0, 14] }, arms: { dw: [0.05, -0.75, 0.7], e: 0.96, p: [-1, 0, 0] } }, stand({ legs: { foot: [12, 0, 14] }, spine: [-3, -4, 0, 0], arms: reach })]
+    },
+    kneedrive: {
+      mat: 'none', view: [48, 8],
+      frames: [stand({ arms: reach }), ...[1, -1].map(x => { const p = stand({ hip: [-3, 86.4, 0], legR: { foot: [-7, 0, -3] }, legL: { w: [8.5, 47, 30], kn: [0.05, 0.5, 1], toe: [0, -0.25, 1], up: [0, 1, 0.25] }, arms: { d: [0.3, -0.5, 0.5], e: 0.66, elc: [0.7, -0.4, -1], pc: [-1, 0, 0] } }); return x > 0 ? p : Y.Pose.flip(stand({ ...p, armL: p.arms, armR: { d: [-0.3, -0.5, 0.5], e: 0.66, elc: [-0.7, -0.4, -1], pc: [1, 0, 0] } })); })]
+    },
+    puppy: {
+      view: [70, 9],
+      frames: [quad({ arms: palms(16.5, 50) }), quad({ hip: [0, 45, -3], rot: [110, 0, 0], spine: [-8, -12, 0, 0], neck: [2, 0, 0], arms: palms(17, 84, { el: [0.9, 0.3, -0.2] }) })]
+    },
+
+    // ============================================================ stronger moves with no equipment
+    squat: {
+      mat: 'none', view: [58, 8],
+      frames: [stand({ legs: { foot: [12, 0, 14] }, arms: heart }), { hip: [0, 57, -25], rot: [40, 0, 0], spine: [-4, -6, 0, 0], neck: [-16, 0, 0], legs: { foot: [12, 0, 14] }, arms: heart }],
+      bad: { hip: [0, 60, -8], rot: [30, 0, 0], spine: [18, 26, 0, 0], neck: [10, 0, 0], legs: { foot: [12, 0, 10], lift: 20, kn: [-0.3, 0, 1] }, arms: heart }
+    },
+    lunge: {
+      mat: 'none', view: [66, 8], sides: true,
+      frames: [stand({ legs: { foot: [9, 0, 2] }, arms: waist }), { hip: [0, 60, -22], rot: [8, 0, 0], legL: { foot: [9, 0, 0] }, legR: { foot: [-9, -70, 0], lift: 48, kn: [0, -1, 0.6] }, arms: waist }],
+      bad: { hip: [2, 60, -14], rot: [30, 0, 0], spine: [8, 18, 0, 0], neck: [6, 0, 0], legL: { foot: [9, 0, 0], lift: 12, kn: [-0.6, 0, 1] }, legR: { foot: [-9, -66, 0], lift: 48, kn: [0, -1, 0.6] }, arms: waist }
+    },
+    hinge: {
+      mat: 'none', view: [78, 8],
+      frames: [stand({ arms: heart }), { hip: [0, 83.5, -21], rot: [66, 0, 0], spine: [-3, -5, 0, 0], neck: [-12, 0, 0], legs: { foot: [9, 0, 4] }, arms: heart }],
+      bad: { hip: [0, 85, -10], rot: [44, 0, 0], spine: [32, 36, 0, 0], neck: [20, 0, 0], legs: { foot: [9, 0, 4] }, arms: heart }
+    },
+    kneepush: {
+      view: [66, 7],
+      frames: [{ hip: [0, 28.5, 5.5], rot: [56, 0, 0], neck: [2, 0, 0], legs: { w: [9, 7, -66.6], kn: [0, -1, 0.1], toe: [0, 0.1, -1], up: [0, -1, -0.1] }, arms: palms(19, 47) }, { hip: [0, 18.5, 10], rot: [72, 0, 0], neck: [-2, 0, 0], legs: { w: [9, 7, -66.6], kn: [0, -1, 0.1], toe: [0, 0.1, -1], up: [0, -1, -0.1] }, arms: palms(19, 47, { el: [0.8, 0.3, -1] }) }],
+      bad: { hip: [0, 21, 8], rot: [70, 0, 0], spine: [-22, -8, 0, 0], neck: [-24, 0, 0], legs: { w: [9, 7, -66.6], kn: [0, -1, 0.1], toe: [0, 0.1, -1], up: [0, -1, -0.1] }, arms: palms(19, 47, { el: [1, 0.3, 0], sh: 14 }) }
+    },
+
+    // ============================================================ with dumbbells
+    dbsquat: {
+      mat: 'none', view: [52, 8], held: { type: 'dumbbells' },
+      frames: [stand({ legs: { foot: [11, 0, 12] }, arms: { dw: [0.2, -1, 0.04], e: 0.98, p: [-1, 0, 0] } }), { hip: [0, 59, -24], rot: [38, 0, 0], spine: [-4, -6, 0, 0], neck: [-14, 0, 0], legs: { foot: [11, 0, 12] }, arms: { dw: [0.36, -1, -0.12], e: 0.97, p: [-1, 0, 0] } }],
+      bad: { hip: [0, 62, -6], rot: [34, 0, 0], spine: [22, 28, 0, 0], neck: [8, 0, 0], legs: { foot: [11, 0, 8], lift: 18, kn: [-0.3, 0, 1] }, arms: { dw: [0.3, -1, 0.1], e: 0.97, p: [-1, 0, 0] } }
+    },
+    dbdead: {
+      mat: 'none', view: [72, 8], held: { type: 'dumbbells' },
+      frames: [stand({ arms: { dw: [0.02, -1, 0.26], e: 0.98, p: [0, 0, -1] } }), { hip: [0, 83.5, -21], rot: [66, 0, 0], spine: [-3, -5, 0, 0], neck: [-12, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0, -1, 0.02], e: 0.98, p: [0, 0, -1] } }],
+      bad: { hip: [0, 85, -8], rot: [44, 0, 0], spine: [34, 38, 0, 0], neck: [20, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0, -1, 0.12], e: 0.98, p: [0, 0, -1] } }
+    },
+    dbrow: {
+      mat: 'none', view: [62, 9], held: { type: 'dumbbells' },
+      frames: [stand({ arms: { dw: [0.12, -1, 0.06], e: 0.98, p: [-1, 0, 0] } }), { hip: [0, 82, -20], rot: [58, 0, 0], spine: [-3, -5, 0, 0], neck: [-14, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0.06, -1, 0.04], e: 0.97, p: [-1, 0, 0] } }, { hip: [0, 82, -20], rot: [58, 0, 0], spine: [-3, -7, 0, 0], neck: [-14, 0, 0], legs: { foot: [9, 0, 4] }, arms: { d: [0.24, -0.72, 0.52], e: 0.46, elc: [0.4, -0.35, -1], f: [0, -1, 0.1], p: [-1, 0, 0] } }],
+      bad: { hip: [0, 82, -12], rot: [42, 0, 0], spine: [28, 34, 0, 10], neck: [16, 0, 0], legs: { foot: [9, 0, 4] }, arms: { d: [0.6, -0.4, 0.5], e: 0.5, elc: [1, 0.2, -0.6], f: [0, -1, 0.1], p: [-1, 0, 0], sh: 18 } }
+    },
+    dbpress: {
+      mat: 'none', view: [26, 7], held: { type: 'dumbbells' },
+      frames: [stand({ arms: { d: [0.62, 0.32, 0.2], e: 0.5, elc: [0.5, -1, 0.25], fc: [0, 1, 0], pc: [0, 0, 1] } }), stand({ arms: { d: [0.16, 1, 0.06], e: 0.97, fc: [0, 1, 0], pc: [0, 0, 1] } })],
+      bad: stand({ rot: [-10, 0, 0], spine: [-24, -10, 0, 0], neck: [-4, 0, 0], arms: { d: [0.3, 1, 0.3], e: 0.93, fc: [0, 1, 0], pc: [0, 0, 1], sh: 16 } })
+    },
+    dbraise: {
+      mat: 'none', view: [22, 7], held: { type: 'dumbbells' },
+      frames: [stand({ arms: { d: [0.2, -1, 0.08], e: 0.97, pc: [-1, 0, 0] } }), stand({ arms: { d: [1, -0.06, 0.22], e: 0.96, elc: [0.2, -0.4, -1], pc: [0, -1, 0] } })],
+      bad: stand({ spine: [-10, -4, 0, 0], neck: [10, 0, 0], arms: { d: [1, 0.3, 0.1], e: 0.92, pc: [0, -1, 0], sh: 22 } })
+    },
+    dbkick: {
+      mat: 'none', view: [66, 9], held: { type: 'dumbbells' },
+      frames: [stand({ arms: { dw: [0.12, -1, 0.06], e: 0.98, p: [-1, 0, 0] } }), { hip: [0, 83, -18], rot: [50, 0, 0], spine: [-3, -5, 0, 0], neck: [-12, 0, 0], legs: { foot: [9, 0, 4] }, arms: { d: [0.14, -0.7, 0.62], e: 0.7, elc: [0.12, -0.6, -1], pc: [-1, 0, 0] } }, { hip: [0, 83, -18], rot: [50, 0, 0], spine: [-3, -5, 0, 0], neck: [-12, 0, 0], legs: { foot: [9, 0, 4] }, arms: { d: [0.16, -1, -0.12], e: 0.975, elc: [0.12, -0.6, -1], pc: [-1, 0, 0] } }],
+      bad: { hip: [0, 83, -10], rot: [30, 0, 0], spine: [26, 30, 0, 0], neck: [16, 0, 0], legs: { foot: [9, 0, 4] }, arms: { d: [0.3, -0.9, 0.5], e: 0.85, elc: [0.8, -0.2, -0.8], pc: [-1, 0, 0], sh: 14 } }
+    },
+    dbchest: {
+      view: [58, 14], held: { type: 'dumbbells' },
+      frames: [back({ arms: { w: [38, 31, -33], f: [0, 1, 0], p: [0, 0, 1], el: [0.6, -1, 0.2] } }), back({ arms: { dw: [-0.03, 1, 0.1], e: 0.97, f: [0, 1, 0], p: [0, 0, 1], el: [1, 0, 0.4] } })]
     },
 
     // ============================================================ stretches
@@ -105,18 +175,9 @@
       frames: [back({ legL: { d: [0.05, -0.42, 0.9], e: 0.82, knc: [0.05, 1, 0.4], flex: 20 }, arms: { d: [-0.05, -0.32, 0.95], e: 0.78, elc: [1, -0.7, -0.2], fc: [-0.1, -0.1, 1], pc: [-0.6, -0.6, 0] } }), back({ legL: { d: [0.04, 0.02, 1], e: 0.975, knc: [0.05, 1, 0.1], flex: 25 }, arms: { d: [-0.05, -0.36, 0.95], e: 0.84, elc: [1, -0.7, -0.2], fc: [-0.1, -0.1, 1], pc: [-0.6, -0.6, 0] } })],
       bad: back({ rot: [-76, 0, 0], spine: [16, 26, 0, 0], neck: [26, 0, 0], legL: { d: [0.04, 0.2, 1], e: 0.9, knc: [0.05, 1, 0.1], flex: 25 }, arms: { d: [-0.05, -0.2, 0.95], e: 0.92, elc: [1, -0.7, -0.2], fc: [-0.1, 0.1, 1], pc: [-0.6, -0.6, 0], sh: 14 } })
     },
-    chairham: {
-      props: { chair: CHAIR }, mat: 'none', view: [66, 7], sides: true,
-      frames: [sit({ hip: [0, 53.6, 6], legL: { w: [9.5, 8, 67], kn: [0, 1, 0.2], toe: [0.1, 1, 0.35], up: [0, 0.3, -1] }, legR: { foot: [-10, 42, -4] }, arms: thigh(0.46) }), sit({ hip: [0, 54, 6], rot: [32, 0, 0], spine: [2, 0, 0, 0], neck: [-6, 0, 0], legL: { w: [9.5, 8, 67], kn: [0, 1, 0.2], toe: [0.1, 1, 0.35], up: [0, 0.3, -1] }, legR: { foot: [-10, 42, -4] }, arms: thigh(0.86) })],
-      bad: sit({ hip: [0, 53.6, 4], rot: [4, 0, 0], spine: [34, 46, 0, 0], neck: [26, 0, 0], legL: { w: [9.5, 8, 66], kn: [0, 1, 0.2], toe: [0.1, 1, 0.35], up: [0, 0.3, -1] }, legR: { foot: [-10, 40, -4] }, arms: thigh(1.0) })
-    },
     fig4: {
       view: [48, 14], sides: true,
       frames: [back({ legL: { w: [-7, 41, 18], kn: [1, 0.3, 0.1], toe: [-0.9, 0.35, 0.2], up: [0, 0.4, 1] } }), back({ hip: [0, 12, 0], rot: [-87, 0, 0], spine: [2, 0, 0, 0], legR: { d: [-0.05, -0.413, 0.91], e: 0.576, knc: [0, 1, 0.5], flex: 0 }, legL: { w: [-9.8, 33, -20.5], kn: [1, 0.1, 0.4], toe: [-0.9, 0.3, -0.1], up: [-0.1, 0.3, -0.9] }, armL: { on: 'legR', w: at(F.leg, 0.6, -8.8, -4).map((v, i) => i ? v : -v), f: [-0.9, 0.1, 0.1], p: [0, 0.2, -1], el: [1, 0.1, 0.4] }, armR: { on: 'legR', w: at(F.leg, 0.56, -8.8, 5).map((v, i) => i ? v : -v), f: [0.9, 0.1, 0.1], p: [0, 0.2, -1], el: [-1, 0.1, 0.4] } })]
-    },
-    fig4chair: {
-      props: { chair: CHAIR }, mat: 'none', view: [52, 8], sides: true,
-      frames: [sit({ legR: { foot: [-9.5, 35, -4] }, legL: { w: [-6, 57, 30], kn: [1, -0.1, 0.35], toe: [-0.95, -0.1, 0.2], up: [0.1, 0.35, 0.9] }, armL: { w: [30, 63, 21], f: [0.1, -0.2, 1], p: [0, -1, 0], el: [0.8, -0.4, -0.6] }, armR: { w: [-14, 63, 25], f: [0.3, -0.1, 1], p: [0, -1, 0], el: [-0.8, -0.4, -0.6] } }), sit({ rot: [26, 0, 0], spine: [2, 2, 0, 0], neck: [-6, 0, 0], legR: { foot: [-9.5, 35, -4] }, legL: { w: [-6, 57, 30], kn: [1, -0.1, 0.35], toe: [-0.95, -0.1, 0.2], up: [0.1, 0.35, 0.9] }, armL: { w: [30, 62, 22], f: [0.1, -0.2, 1], p: [0, -1, 0], el: [1, 0.1, -0.5] }, armR: { w: [-14, 63, 27], f: [0.3, -0.1, 1], p: [0, -1, 0], el: [-1, 0.1, -0.4] } })]
     },
     butterfly: {
       view: [24, 12], props: { cushion: [0, 3.8, -4, 19, 3.4, 14] },
@@ -133,9 +194,9 @@
       bad: { hip: [0, 38.4, 0], rot: [36, 0, 0], spine: [-36, -6, 0, 0], neck: [-8, 0, 0], legL: { foot: [9, 24, 0], lift: 14 }, legR: { w: [-9, 5.6, -61.3], kn: [0, -1, 0.5], ...TOP }, armL: thigh(0.7), armR: { on: 'legL', w: at(F.leg, 0.66, 8.6, -5), f: [0.4, -0.1, 1], p: [0, -1, 0], el: [-0.8, -0.4, -0.6] } }
     },
     quadstretch: {
-      props: { chair: BESIDE }, mat: 'none', view: [58, 7], sides: true,
-      frames: [stand({ hip: [-1, 86.2, 0], legs: { foot: [8, 0, 3] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: hang }), stand({ hip: [-3, 86.2, 0], legR: { foot: [-8, 0, -3] }, legL: { w: [7.5, 72, -27.5], kn: [0.02, -1, 0.2], toe: [0, 1, -0.35], up: [0, -0.35, -1] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: { w: [11, 86, -27], f: [-0.2, -1, -0.15], p: [0, 0.1, 1], el: [0.7, 0, -1] } })],
-      bad: stand({ hip: [-3, 86, 0], rot: [16, 0, -4], spine: [-22, -8, 0, 0], legR: { foot: [-8, 0, -3] }, legL: { w: [20, 74, -28], kn: [0.8, -1, 0.2], toe: [0, 1, -0.35], up: [0, -0.35, -1] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: { w: [22, 88, -26], f: [-0.2, -1, -0.15], p: [0, 0.1, 1], el: [0.7, 0, -1] } })
+      props: { wall: [-45, 0, 90] }, mat: 'none', view: [58, 7], sides: true,
+      frames: [stand({ hip: [-1, 86.2, 0], legs: { foot: [8, 0, 3] }, armR: { w: [-41.5, 120, 6], f: [0, 1, 0.3], p: [-1, 0, 0], el: [-0.5, -1, -0.2] }, armL: hang }), stand({ hip: [-3, 86.2, 0], legR: { foot: [-8, 0, -3] }, legL: { w: [7.5, 72, -27.5], kn: [0.02, -1, 0.2], toe: [0, 1, -0.35], up: [0, -0.35, -1] }, armR: { w: [-41.5, 120, 6], f: [0, 1, 0.3], p: [-1, 0, 0], el: [-0.5, -1, -0.2] }, armL: { w: [11, 86, -27], f: [-0.2, -1, -0.15], p: [0, 0.1, 1], el: [0.7, 0, -1] } })],
+      bad: stand({ hip: [-3, 86, 0], rot: [16, 0, -4], spine: [-22, -8, 0, 0], legR: { foot: [-8, 0, -3] }, legL: { w: [20, 74, -28], kn: [0.8, -1, 0.2], toe: [0, 1, -0.35], up: [0, -0.35, -1] }, armR: { w: [-41.5, 120, 6], f: [0, 1, 0.3], p: [-1, 0, 0], el: [-0.5, -1, -0.2] }, armL: { w: [22, 88, -26], f: [-0.2, -1, -0.15], p: [0, 0.1, 1], el: [0.7, 0, -1] } })
     },
     calfwall: {
       props: { wall: [0, 54] }, view: [106, 7], sides: true,
@@ -143,9 +204,9 @@
       bad: { hip: [0, 77.6, 7], rot: [16, 0, 0], legL: { foot: [8, 20, 0] }, legR: { foot: [-10, -30, -48], lift: 24 }, arms: { w: [17, 122, 50.5], f: [0, 1, 0.1], p: [0, 0, 1], el: [0.7, -0.8, -0.2] } }
     },
     halfdog: {
-      props: { chair: [0, 74, 0] }, mat: 'none', view: [62, 7],
-      frames: [stand({ hip: [0, 86, 30], rot: [4, 0, 0], legs: { foot: [9, 28, 0] }, arms: chairTop(51) }), { hip: [0, 82, -41], rot: [84, 0, 0], spine: [-2, -4, 0, 0], neck: [0, 0, 0], legs: { foot: [9, -33, 0] }, arms: chairTop(51, { w: [15, 91, 54], el: [0.6, -0.6, 0] }) }],
-      bad: { hip: [0, 79, -24], rot: [62, 0, 0], spine: [38, 34, 0, 0], neck: [20, 0, 0], legs: { foot: [9, -20, 0] }, arms: chairTop(51, { w: [15, 91, 54], el: [0.8, -0.6, 0] }) }
+      props: { wall: [0, 57.5] }, mat: 'none', view: [88, 8],
+      frames: [stand({ hip: [0, 86, 27], rot: [4, 0, 0], legs: { foot: [9, 25, 0] }, arms: onWall(98, 54) }), { hip: [0, 82, -41], rot: [84, 0, 0], spine: [-2, -4, 0, 0], neck: [0, 0, 0], legs: { foot: [9, -33, 0] }, arms: onWall(98, 54) }],
+      bad: { hip: [0, 79, -24], rot: [62, 0, 0], spine: [38, 34, 0, 0], neck: [20, 0, 0], legs: { foot: [9, -20, 0] }, arms: onWall(98, 54, { el: [0.8, -0.6, 0] }) }
     },
     downdog: {
       view: [66, 7],
@@ -161,36 +222,21 @@
       frames: [stand({ legs: { foot: [13, 0, 8] } }), stand({ legs: { foot: [13, 0, 8] }, hip: [2, 86, 0], rot: [0, 0, 3], spine: [0, 0, 26, 0], neck: [0, 0, 8], armL: { d: [-0.16, 1, 0.02], e: 0.96, pc: [-1, -0.2, 0], elc: [1, 0, 0.2] }, armR: { d: [-0.52, -1, 0.06], e: 0.985 } })],
       bad: stand({ legs: { foot: [13, 0, 8] }, hip: [4, 86, 0], rot: [4, 0, 4], spine: [10, 22, 24, -26], neck: [18, 0, 8], armL: { d: [-0.3, 1, 0.6], e: 0.9, pc: [-1, -0.2, 0], elc: [1, 0, 0.2] }, armR: { d: [-0.05, -1, 0.2], e: 0.985 } })
     },
-    chairside: {
-      props: { chair: CHAIR }, mat: 'none', view: [12, 7], sides: true,
-      frames: [sit({}), sit({ spine: [0, 0, 28, 0], neck: [0, 0, 6], armL: { d: [-0.14, 1, 0.04], e: 0.95, pc: [-1, -0.2, 0], elc: [1, 0, 0.2] }, armR: { w: [-25, 53, -1], f: [-0.15, -0.6, 0.7], p: [0.2, -0.8, 0], el: [-1, 0, -0.6] } })]
-    },
-    chairtwist: {
-      props: { chair: CHAIR }, mat: 'none', view: [30, 9], sides: true,
-      frames: [sit({}), sit({ spine: [-2, -4, 0, 46], neck: [0, 26, 0], armR: { on: 'legL', w: at(F.leg, 0.54, 8, 3), f: [0.75, -0.25, 0.5], p: [0.2, -1, 0], el: [-0.6, -0.6, 0.1] }, armL: { w: [21, 82, -19], f: [-0.4, -0.5, -0.7], p: [-0.3, -0.7, 0.3], el: [0.9, -0.2, -0.4] } })],
-      bad: sit({ rot: [-8, 0, 0], spine: [22, 30, 8, 46], neck: [14, 40, 0], armR: { on: 'legL', w: at(F.leg, 0.54, 8, 3), f: [0.75, -0.25, 0.5], p: [0.2, -1, 0], el: [-0.6, -0.6, 0.1] }, armL: { w: [21, 82, -19], f: [-0.4, -0.5, -0.7], p: [-0.3, -0.7, 0.3], el: [0.9, 0.2, -0.4], sh: 16 } })
-    },
     chestwall: {
       props: { wall: [64, -8, 90] }, mat: 'none', view: [-24, 9], sides: true,
       frames: [stand({ legs: { foot: [8.5, 0, 4] }, armL: { w: [60.5, 126, -10], f: [0, 0.35, -1], p: [1, 0, 0], el: [0.2, -1, -0.2] }, armR: hang }), stand({ rot: [0, -34, 0], spine: [0, -4, 0, -14], neck: [0, -14, 0], legL: { foot: [8, -4, -30] }, legR: { foot: [-7, 7, -30] }, armL: { w: [60.5, 126, -10], f: [0, 0.35, -1], p: [1, 0, 0], el: [0.2, -1, -0.2] }, armR: hang })],
       bad: stand({ rot: [0, -30, 0], spine: [-12, -4, 0, -14], neck: [4, -14, 0], legL: { foot: [8, -4, -30] }, legR: { foot: [-7, 7, -30] }, armL: { w: [60.5, 140, -10], f: [0, 0.35, -1], p: [1, 0, 0], el: [0.2, -1, -0.2], sh: 18 }, armR: hang })
     },
     hug: {
-      props: { chair: CHAIR }, mat: 'none', view: [20, 8], zoom: 1.12,
-      frames: [sit({ arms: { d: [1, 0.02, 0.12], e: 0.97, pc: [0, 0, 1] } }), sit({ spine: [8, 18, 0, 0], neck: [16, 0, 0], armL: { d: [-0.72, -0.06, 0.62], e: 0.56, elc: [0.35, -0.25, 1], fc: [-0.8, 0.25, -0.6], pc: [0.3, 0, -1] }, armR: { d: [0.66, -0.26, 0.74], e: 0.6, elc: [-0.35, -0.35, 1], fc: [0.8, 0.2, -0.6], pc: [-0.3, 0, -1] } })]
+      mat: 'none', view: [20, 8],
+      frames: [stand({ arms: { d: [1, 0.02, 0.12], e: 0.97, pc: [0, 0, 1] } }), stand({ spine: [8, 18, 0, 0], neck: [16, 0, 0], armL: { d: [-0.72, -0.06, 0.62], e: 0.56, elc: [0.35, -0.25, 1], fc: [-0.8, 0.25, -0.6], pc: [0.3, 0, -1] }, armR: { d: [0.66, -0.26, 0.74], e: 0.6, elc: [-0.35, -0.35, 1], fc: [0.8, 0.2, -0.6], pc: [-0.3, 0, -1] } })]
     },
     triceps: {
-      props: { chair: CHAIR }, mat: 'none', view: [150, 10], zoom: 1.1, sides: true,
-      frames: [sit({ armL: { d: [0.1, 1, 0.02], e: 0.97, pc: [-1, 0, 0] }, armR: thigh(0.6, { w: at(F.leg, 0.6, 8.4, 0.5).map((v, i) => i ? v : -v), f: [0.12, -0.12, 1], el: [-0.7, -0.5, -0.7] }) }), sit({ spine: [0, -4, 0, 0], neck: [6, 0, 0], armL: { d: [-0.5, 0.2, -0.42], e: 0.42, elc: [0.12, 1, 0.12], fc: [-0.2, -1, 0], pc: [0, 0, 1] }, armR: { d: [0.75, 0.86, 0.02], e: 0.8, elc: [-1, 0.5, 0], fc: [0.9, 0.2, -0.2], pc: [0.1, -1, 0] } })]
+      mat: 'none', view: [150, 10], sides: true,
+      frames: [stand({ armL: { d: [0.1, 1, 0.02], e: 0.97, pc: [-1, 0, 0] }, armR: HANG_R }), stand({ spine: [0, -4, 0, 0], neck: [6, 0, 0], armL: { d: [-0.5, 0.2, -0.42], e: 0.42, elc: [0.12, 1, 0.12], fc: [-0.2, -1, 0], pc: [0, 0, 1] }, armR: { d: [0.75, 0.86, 0.02], e: 0.8, elc: [-1, 0.5, 0], fc: [0.9, 0.2, -0.2], pc: [0.1, -1, 0] } })]
     },
 
     // ============================================================ strength
-    sitstand: {
-      props: { chair: CHAIR }, mat: 'none', view: [62, 8],
-      frames: [sit({ legs: { foot: [10, 30, 5] }, arms: { dw: [0.02, -0.12, 1], e: 0.93, el: [0.8, -0.6, 0], p: [-0.5, -1, 0] } }), sit({ hip: [0, 55, 3], rot: [34, 0, 0], neck: [-14, 0, 0], legs: { foot: [10, 30, 5] }, arms: { dw: [0.02, 0.05, 1], e: 0.95, el: [0.8, -0.6, 0], p: [-0.5, -1, 0] } }), { hip: [0, 86.2, 29], legs: { foot: [10, 30, 5] }, arms: { dw: [0.04, -0.1, 1], e: 0.95, el: [0.8, -0.6, 0], p: [-0.5, -1, 0] } }],
-      loop: [0, 1, 2, 1],
-      bad: { hip: [0, 62, 6], rot: [40, 0, 0], spine: [14, 24, 0, 0], neck: [6, 0, 0], legs: { foot: [13, 30, 14], kn: [-0.75, 0, 1] }, arms: { dw: [0.02, -0.3, 1], e: 0.93, el: [0.8, -0.6, 0], p: [-0.5, -1, 0] } }
-    },
     chairpose: {
       view: [58, 8],
       frames: [stand({ arms: { dw: [0.06, -0.05, 1], e: 0.97, p: [-0.7, -0.7, 0] } }), { hip: [0, 67, -19], rot: [30, 0, 0], spine: [-3, -5, 0, 0], neck: [-8, 0, 0], legs: { foot: [9, 0, 4] }, arms: { dw: [0.06, 0.4, 1], e: 0.98, p: [-1, 0, 0] } }],
@@ -217,53 +263,29 @@
       bad: { hip: [-6, 71.5, -4], rot: [34, 0, -44], spine: [14, 22, -16, -20], neck: [16, 0, 0], legL: { foot: [44, 0, 88], kn: [0.6, 0.6, 0.3] }, legR: { foot: [-52, 0, 12], kn: [-0.3, 0, 1] }, armL: { w: [44, 29, 14], f: [0.1, -1, 0], p: [0, 0, 1], el: [0.3, 0.3, -1] }, armR: { dw: [-0.6, 1, 0.5], e: 0.94, p: [0, 0, 1] } }
     },
     tree: {
-      props: { chair: BESIDE }, mat: 'none', view: [16, 7], sides: true,
-      frames: [stand({ hip: [-1, 86.2, 0], legs: { foot: [7, 0, 4] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: hang }), stand({ hip: [-4, 86.4, 0], legR: { foot: [-7, 0, -4] }, legL: { w: [-1.4, 31, 1], kn: [1, 0.05, 0.3], toe: [-0.1, -1, 0.25], up: [1, -0.05, 0] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: { d: [-0.4, -0.38, 0.62], e: 0.52, fc: [-0.2, 1, 0.2], pc: [-1, 0, 0], elc: [1, -0.5, -0.1] } })],
-      bad: stand({ hip: [-8, 85.6, 0], rot: [0, 0, 6], spine: [0, 0, 8, 0], legR: { foot: [-7, 0, -4] }, legL: { w: [-1.6, 46, 2], kn: [0.8, 0.1, 0.8], toe: [-0.1, -1, 0.25], up: [1, -0.05, 0] }, armR: { w: [-27, 90, 3], f: [-0.4, -0.2, 1], p: [0, -1, 0], el: [-0.5, -0.4, -0.8] }, armL: { d: [-0.4, -0.38, 0.62], e: 0.52, fc: [-0.2, 1, 0.2], pc: [-1, 0, 0], elc: [1, -0.5, -0.1] } })
+      mat: 'none', view: [16, 7], sides: true,
+      frames: [stand({ hip: [-1, 86.2, 0], legs: { foot: [7, 0, 4] }, arms: heart }), stand({ hip: [-4, 86.4, 0], legR: { foot: [-7, 0, -4] }, legL: { w: [-1.4, 31, 1], kn: [1, 0.05, 0.3], toe: [-0.1, -1, 0.25], up: [1, -0.05, 0] }, arms: heart })],
+      bad: stand({ hip: [-8, 85.6, 0], rot: [0, 0, 6], spine: [0, 0, 8, 0], legR: { foot: [-7, 0, -4] }, legL: { w: [-1.6, 46, 2], kn: [0.8, 0.1, 0.8], toe: [-0.1, -1, 0.25], up: [1, -0.05, 0] }, arms: heart })
     },
     warrior3: {
-      props: { chair: [0, 109, 0] }, mat: 'none', view: [88, 10], sides: true,
-      frames: [stand({ hip: [0, 84.6, -5], rot: [66, 0, 0], neck: [-12, 0, 0], legs: { foot: [7, 0, 0] }, arms: chairTop(85, { w: [15, 90, 85] }) }), { hip: [-2, 85, -6], rot: [74, 0, 0], neck: [-12, 0, 0], legR: { foot: [-6, 0, 0] }, legL: { dw: [0.02, -0.2, -1], e: 0.99, kn: [0, -1, 0.2], toe: [0, -1, 0.1], up: [0, 0.1, 1] }, arms: chairTop(85, { w: [15, 90, 87] }) }],
-      bad: { hip: [0, 83, -4], rot: [64, 0, 0, 0], spine: [18, 24, 0, 0], neck: [10, 0, 0], legR: { foot: [-6, 0, 0] }, legL: { dw: [0.3, -0.5, -1], e: 0.93, kn: [0.8, -1, 0.2], toe: [0.8, -0.6, 0.1], up: [0, 0.1, 1] }, arms: chairTop(85, { w: [15, 90, 82], sh: 14 }) }
+      props: { wall: [0, 90] }, mat: 'none', view: [88, 10], sides: true,
+      frames: [stand({ hip: [0, 84.6, -5], rot: [66, 0, 0], neck: [-12, 0, 0], legs: { foot: [7, 0, 0] }, arms: onWall(94, 86.5) }), { hip: [-2, 85, -6], rot: [74, 0, 0], neck: [-12, 0, 0], legR: { foot: [-6, 0, 0] }, legL: { dw: [0.02, -0.2, -1], e: 0.99, kn: [0, -1, 0.2], toe: [0, -1, 0.1], up: [0, 0.1, 1] }, arms: onWall(94, 86.5) }],
+      bad: { hip: [0, 83, -4], rot: [64, 0, 0, 0], spine: [18, 24, 0, 0], neck: [10, 0, 0], legR: { foot: [-6, 0, 0] }, legL: { dw: [0.3, -0.5, -1], e: 0.93, kn: [0.8, -1, 0.2], toe: [0.8, -0.6, 0.1], up: [0, 0.1, 1] }, arms: onWall(94, 86.5, { sh: 14 }) }
     },
     heelraise: {
-      props: { chair: BEHIND }, mat: 'none', view: [100, 7],
-      frames: [stand({ legs: { foot: [8.5, 0, 2] }, arms: chairTop(22) }), stand({ hip: [0, 92, 5], legs: { foot: [8.5, 0, 2], lift: 38 }, arms: chairTop(22, { w: [15, 90.5, 23] }) })],
-      bad: stand({ hip: [0, 90.5, 12], rot: [14, 0, 0], legs: { foot: [8.5, 0, 2], lift: 36 }, arms: chairTop(22), neck: [6, 0, 0], spine: [0, 14, 0, 0] })
-    },
-    toelifts: {
-      props: { chair: BEHIND }, mat: 'none', view: [62, 7],
-      frames: [stand({ legs: { foot: [8.5, 0, 2] }, arms: chairTop(22) }), stand({ hip: [0, 86.2, -2], legs: { w: [8.5, 9.4, 0], toe: [0.05, 0.42, 1], up: [0, 1, -0.42] }, arms: chairTop(22) })]
+      props: { wall: [0, 46] }, mat: 'none', view: [100, 7],
+      frames: [stand({ legs: { foot: [8.5, 0, 2] }, arms: onWall(118, 42.5) }), stand({ hip: [0, 92, 5], legs: { foot: [8.5, 0, 2], lift: 38 }, arms: onWall(118, 42.5) })],
+      bad: stand({ hip: [0, 90.5, 12], rot: [14, 0, 0], legs: { foot: [8.5, 0, 2], lift: 36 }, arms: onWall(118, 42.5), neck: [6, 0, 0], spine: [0, 14, 0, 0] })
     },
     sidelift: {
-      props: { chair: BEHIND }, mat: 'none', view: [156, 7], sides: true,
-      frames: [stand({ legs: { foot: [8, 0, 2] }, arms: chairTop(22) }), stand({ hip: [-3, 86.3, 0], legR: { foot: [-6.5, 0, -2] }, legL: { dw: [0.52, -1, -0.02], e: 0.995, kn: [0.1, 0, 1], toe: [0.05, 0.05, 1], up: [-0.5, 1, 0] }, arms: chairTop(22) })],
-      bad: stand({ hip: [-5, 85.8, 0], rot: [0, 0, 11], spine: [0, 0, 2, 0], legR: { foot: [-6.5, 0, -2] }, legL: { dw: [0.85, -1, 0.1], e: 0.99, kn: [1, 0.3, 0.3], toe: [0.9, 0.4, 0.5], up: [-0.5, 1, 0] }, arms: chairTop(22) })
-    },
-    backlift: {
-      props: { chair: BEHIND }, mat: 'none', view: [96, 7], sides: true,
-      frames: [stand({ hip: [0, 86, -1], rot: [6, 0, 0], legs: { foot: [8, 0, 2] }, arms: chairTop(22) }), stand({ hip: [-2, 86.2, -2], rot: [14, 0, 0], neck: [-6, 0, 0], legR: { foot: [-7, 0, -2] }, legL: { dw: [0.03, -1, -0.5], e: 0.995, kn: [0, 0, 1], toe: [0, -0.35, 1], up: [0, 1, 0.35] }, arms: chairTop(22) })],
-      bad: stand({ hip: [-2, 85.4, 2], rot: [34, 0, 0], spine: [-30, -10, 0, 0], neck: [-14, 0, 0], legR: { foot: [-7, 0, -2] }, legL: { dw: [0.03, -0.75, -1], e: 0.93, kn: [0, -0.4, 1], toe: [0, -0.8, 0.5], up: [0, 0.5, 0.8] }, arms: chairTop(22) })
-    },
-    kneeext: {
-      props: { chair: CHAIR }, mat: 'none', view: [62, 7], sides: true,
-      frames: [sit({}), sit({ legL: { dw: [0.03, -0.08, 1], e: 0.985, kn: [0, 1, 0.1], toe: [0.05, 1, 0.12], up: [0, 0.12, -1] } })],
-      bad: sit({ hip: [0, 53, 2], rot: [-22, 0, 0], spine: [18, 24, 0, 0], neck: [20, 0, 0], legL: { dw: [0.03, -0.1, 1], e: 0.96, kn: [0, 1, 0.1], toe: [0.05, 0.6, 0.8], up: [0, 0.8, -0.6] } })
-    },
-    march: {
-      props: { chair: CHAIR }, mat: 'none', view: [58, 7], sides: true,
-      frames: [sit({ hip: [0, 53.6, 0] }), sit({ hip: [0, 53.6, 0], legL: { w: [9.5, 32, 27], kn: [0, 1, 1], toe: [0.03, 0.12, 1], up: [0, 1, -0.12] } })],
-      bad: sit({ hip: [0, 53.2, 2], rot: [-24, 0, 0], spine: [20, 18, 0, 0], neck: [12, 0, 0], legL: { w: [9.5, 32, 28], kn: [0, 1, 1], toe: [0.03, 0.12, 1], up: [0, 1, -0.12] } })
+      props: { wall: [0, 46] }, mat: 'none', view: [156, 7], sides: true,
+      frames: [stand({ legs: { foot: [8, 0, 2] }, arms: onWall(118, 42.5) }), stand({ hip: [-3, 86.3, 0], legR: { foot: [-6.5, 0, -2] }, legL: { dw: [0.52, -1, -0.02], e: 0.995, kn: [0.1, 0, 1], toe: [0.05, 0.05, 1], up: [-0.5, 1, 0] }, arms: onWall(118, 42.5) })],
+      bad: stand({ hip: [-5, 85.8, 0], rot: [0, 0, 11], spine: [0, 0, 2, 0], legR: { foot: [-6.5, 0, -2] }, legL: { dw: [0.85, -1, 0.1], e: 0.99, kn: [1, 0.3, 0.3], toe: [0.9, 0.4, 0.5], up: [-0.5, 1, 0] }, arms: onWall(118, 42.5) })
     },
     wallpush: {
       props: { wall: [0, 56] }, view: [106, 7],
       frames: [{ hip: [0, 85.4, 0], rot: [9, 0, 0], legs: { foot: [9, -13, 0] }, arms: { w: [19, 122, 52.5], f: [0, 1, 0.1], p: [0, 0, 1], el: [0.5, -1, -0.2] } }, { hip: [0, 80.6, 17], rot: [22, 0, 0], neck: [-6, 0, 0], legs: { foot: [9, -13, 0], lift: 8 }, arms: { w: [19, 122, 52.5], f: [0, 1, 0.1], p: [0, 0, 1], el: [0.55, -1, -0.3] } }],
       bad: { hip: [0, 78, 24], rot: [6, 0, 0], spine: [-24, 4, 0, 0], neck: [26, 0, 0], legs: { foot: [9, -13, 0], lift: 14 }, arms: { w: [19, 122, 52.5], f: [0, 1, 0.1], p: [0, 0, 1], el: [1, 0.05, -0.1], sh: 14 } }
-    },
-    chairplank: {
-      props: { chair: [0, 60, 180] }, view: [62, 7],
-      frames: [{ hip: [0, 77, -9], rot: [67, 0, 0], neck: [-2, 0, 0], legs: { foot: [9, -4, 0] }, arms: { w: [17, 48.6, 48], f: [0.05, -0.05, 1], p: [0, -1, 0], el: [0.4, 0.1, -1] } }, { hip: [0, 62.5, -7], rot: [52.5, 0, 0], neck: [-2, 0, 0], legs: { foot: [9, -76, 0], lift: 42 }, arms: { w: [17, 48.6, 44], f: [0.05, -0.05, 1], p: [0, -1, 0], el: [0.4, 0.1, -1] } }],
-      bad: { hip: [0, 52, -4], rot: [62, 0, 0], spine: [-26, -6, 0, 0], neck: [-24, 0, 0], legs: { foot: [9, -76, 0], lift: 42 }, arms: { w: [17, 48.6, 44], f: [0.05, -0.05, 1], p: [0, -1, 0], el: [0.4, 0.1, -1], sh: 12 } }
     },
     kneeplank: {
       view: [66, 7],
@@ -312,22 +334,17 @@
       bad: front({ hip: [0, 11, 0], rot: [80, 0, 0], spine: [-26, -22, 0, 0], neck: [-48, 0, 0], arms: { dw: [0.7, 0.1, -1], e: 0.96, p: [0, -1, 0], sh: 20 }, legs: { w: [13, 24, -74.4], kn: [0, -1, 0], toe: [0, 0.2, -1], up: [0, -1, -0.2] } })
     },
     cactus: {
-      props: { chair: CHAIR }, mat: 'none', view: [26, 7], zoom: 1.08,
-      frames: [sit({ arms: { d: [0.18, 0.5, 0.72], e: 0.71, elc: [0.35, -1, 0.35], fc: [0, 1, 0], pc: [-0.8, 0, -0.5] } }), sit({ rot: [0, 0, 0], spine: [-2, -7, 0, 0], arms: { d: [0.75, 0.62, -0.12], e: 0.71, elc: [0.66, -0.75, -0.15], fc: [0, 1, 0], pc: [0, 0, 1] } })],
-      bad: sit({ rot: [4, 0, 0], spine: [-20, -10, 0, 0], neck: [-18, 0, 0], arms: { d: [0.75, 0.72, -0.1], e: 0.71, elc: [0.66, -0.6, -0.1], fc: [0, 1, 0], pc: [0, 0, 1], sh: 22 } })
-    },
-    wings: {
-      view: [22, 7],
-      frames: [stand({ arms: { d: [0.2, -1, 0.1], e: 0.98, pc: [-1, 0, 0] } }), stand({ arms: { d: [1, -0.04, 0.24], e: 0.98, pc: [0, -0.7, 0.7] } })],
-      bad: stand({ spine: [-10, -4, 0, 0], neck: [10, 0, 0], arms: { d: [1, 0.26, 0.1], e: 0.96, pc: [0, -1, 0], sh: 22 } })
+      mat: 'none', view: [26, 7],
+      frames: [stand({ arms: { d: [0.18, 0.5, 0.72], e: 0.71, elc: [0.35, -1, 0.35], fc: [0, 1, 0], pc: [-0.8, 0, -0.5] } }), stand({ rot: [0, 0, 0], spine: [-2, -7, 0, 0], arms: { d: [0.75, 0.62, -0.12], e: 0.71, elc: [0.66, -0.75, -0.15], fc: [0, 1, 0], pc: [0, 0, 1] } })],
+      bad: stand({ rot: [4, 0, 0], spine: [-20, -10, 0, 0], neck: [-18, 0, 0], arms: { d: [0.75, 0.72, -0.1], e: 0.71, elc: [0.66, -0.6, -0.1], fc: [0, 1, 0], pc: [0, 0, 1], sh: 22 } })
     },
     towelrow: {
-      props: { chair: CHAIR }, mat: 'none', view: [60, 8], zoom: 1.08, held: { type: 'towel' },
-      frames: [sit({ arms: { d: [0.06, -0.16, 1], e: 0.95, elc: [0.8, -0.8, 0], fc: [-0.1, 0, 1], pc: [0, -1, 0] } }), sit({ spine: [0, -6, 0, 0], arms: { d: [0.16, -0.62, 0.62], e: 0.42, elc: [0.55, -0.5, -1], fc: [-0.1, 0.1, 1], pc: [0, -1, 0] } })],
-      bad: sit({ rot: [-12, 0, 0], spine: [16, 24, 0, 0], neck: [-6, 0, 0], arms: { d: [0.2, -0.2, 0.62], e: 0.46, elc: [1, 0.35, -0.5], fc: [-0.1, 0.1, 1], pc: [0, -1, 0], sh: 22 } })
+      mat: 'none', view: [60, 8], held: { type: 'towel' },
+      frames: [stand({ arms: { d: [0.06, -0.16, 1], e: 0.95, elc: [0.8, -0.8, 0], fc: [-0.1, 0, 1], pc: [0, -1, 0] } }), stand({ spine: [0, -6, 0, 0], arms: { d: [0.16, -0.62, 0.62], e: 0.42, elc: [0.55, -0.5, -1], fc: [-0.1, 0.1, 1], pc: [0, -1, 0] } })],
+      bad: stand({ rot: [-8, 0, 0], spine: [16, 24, 0, 0], neck: [-6, 0, 0], arms: { d: [0.2, -0.2, 0.62], e: 0.46, elc: [1, 0.35, -0.5], fc: [-0.1, 0.1, 1], pc: [0, -1, 0], sh: 22 } })
     },
     curls: {
-      view: [36, 7], held: { type: 'bottles' },
+      mat: 'none', view: [36, 7], held: { type: 'dumbbells' },
       frames: [stand({ arms: { d: [0.12, -1, 0.1], e: 0.98, fc: [0.05, -1, 0.1], pc: [-0.25, 0, 1], elc: [0.1, 0, -1] } }), stand({ arms: { d: [0.12, -0.36, 0.62], e: 0.42, elc: [0.1, -1, -0.12], fc: [0, 0.9, 0.3], pc: [-0.1, 0.4, -1] } })],
       bad: stand({ rot: [-10, 0, 0], spine: [-14, -6, 0, 0], arms: { d: [0.2, 0.02, 0.75], e: 0.5, elc: [0.2, -0.6, 0.9], fc: [0, 0.9, 0.1], pc: [-0.1, 0.4, -1], sh: 14 } })
     }

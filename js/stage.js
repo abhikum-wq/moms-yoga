@@ -152,12 +152,6 @@
   // ---- scene: key positions, props and camera
   let scene = null, propsDirty = true, cur = null; // cur: the canonical pose on screen
   const PROP = {
-    chair(s, c, o) { // o: [x, z, yaw]; the seat is 45 cm high
-      const [x = 0, z = 0, yaw = 0] = o || [], r = M.y(yaw), at = (a, b, d) => V.add([x, 0, z], M.vec(r, [a, b, d])), w = [...hex(c.wood), 1], d = w.map((v, i) => i < 3 ? v * 0.86 : v);
-      s.box(at(0, 43.6, 0), [21, 1.6, 20.5], 1.3, w, r);
-      for (const i of [-1, 1]) { s.box(at(i * 18.6, 21, 18), [1.5, 21, 1.5], 0.8, d, r); s.box(at(i * 18.6, 43, -19), [1.5, 43, 1.5], 0.8, d, r); }
-      s.box(at(0, 80, -19.2), [18.6, 6.5, 1.1], 0.9, w, r); s.box(at(0, 62, -19.2), [18.6, 3, 1.0], 0.8, w, r);
-    },
     cushion(s, c, o) { const [x, y, z, w = 20, h = 5, d = 14, yaw = 0] = o; s.box([x, y, z], [w, h, d], Math.min(h * 0.95, 6), [...hex(c.stretch).map(v => v * 0.35 + 0.6), 1], M.y(yaw)); },
     block(s, c, o) { const [x, y, z, w = 11, h = 5, d = 7, yaw = 0] = o; s.box([x, y, z], [w, h, d], 1, [...hex(c.stretch).map(v => v * 0.45 + 0.5), 1], M.y(yaw)); }
   };
@@ -166,7 +160,6 @@
     const ex = scene.props || {}, R = scene.center;
     if (scene.floor !== false) flo.disc(0, scene.disc, [...hex(c.disc), 1], 4, R[0], R[2], [...hex(c.rim), 1]);
     if (scene.mat !== 'none') flo.box([R[0], 0.3, R[2]], scene.mat === 'x' ? [90, 0.4, 33] : [33, 0.4, 90], 0.35, mat);
-    if (ex.chair) PROP.chair(sol, c, ex.chair);
     for (const k of ['cushion', 'block']) if (ex[k]) for (const o of (Array.isArray(ex[k][0]) ? ex[k] : [ex[k]])) PROP[k](sol, c, o);
     if (ex.wall) { const [x, z, yaw = 0] = ex.wall; gla.box([x, 80, z], [56, 80, 1.2], 1, [...hex(c.wall), 0.62], M.y(yaw)); }
     const J = []; for (const [n, s] of [['floor', flo], ['solid', sol], ['glass', gla]]) { const g = s.done(); J.push([n, g]); propN[n] = g.idx.length; }
@@ -183,7 +176,7 @@
       const f = 'foot' + h.foot, j = Body.J[f], heel = pt(f, [j[0], 0.6, 7]), a = palm('L'), b = palm('R'); s.tube([a, V.mix(a, heel, 0.5), heel, V.mix(heel, b, 0.5), b], 0.75, cloth);
     }
     if (h.type === 'towel') { const a = palm('L'), b = palm('R'), d = V.norm(V.sub(a, b)); s.tube([V.mad(a, d, 9), a, V.mix(a, b, 0.5), b, V.mad(b, d, -9)], 1.5, cloth); }
-    if (h.type === 'bottles') for (const q of ['L', 'R']) { const x = q === 'L' ? 1 : -1, d = M.vec(solved.R['hand' + q], [0, 0, 1]), p = palm(q); s.tube([V.mad(p, d, -9.5), V.mad(p, d, -9), V.mad(p, d, 6), V.mad(p, d, 7.5)], 2.6, cloth); s.tube([V.mad(p, d, 7), V.mad(p, d, 10)], 1.2, [...hex(c.work), 1]); }
+    if (h.type === 'dumbbells') for (const q of ['L', 'R']) { const d = V.norm(M.vec(solved.R['hand' + q], [0, 0, 1])), p = palm(q), steel = [...hex(c.work), 1]; s.tube([V.mad(p, d, -9), V.mad(p, d, 9)], 1.3, cloth); for (const e of [-1, 1]) s.box(V.mad(p, d, e * 8.2), [3.7, 3.7, 2.7], 1.3, steel, solved.R['hand' + q]); }
     const g = s.done(); propN.held = g.idx.length; put('heldP', g.pos); put('heldM', g.nrm); put('heldC', g.col); put('heldI', g.idx, gl.ELEMENT_ARRAY_BUFFER);
   }
   const N3 = (GRID * GRID) * 3, gridP = new Float32Array(N3), gridM = new Float32Array(N3), gridC = new Float32Array(GRID * GRID * 4), gridI = [];
@@ -196,7 +189,6 @@
     if (!S.init()) return false;
     const fr = def.frames.map(p => { const c = Pose.canon(p), r = Pose.solve(c); Body.deform(r.bones, POS, NRM); return { c, ao: Body.occlusion(POS, NRM, new Float32Array(mesh.n)), box: bounds(POS), pos: POS.slice() }; });
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const f of fr) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], f.box[0][i]); hi[i] = Math.max(hi[i], f.box[1][i]); }
-    if (def.props && def.props.chair) { const [x = 0, z = 0] = def.props.chair; lo[0] = Math.min(lo[0], x - 24); hi[0] = Math.max(hi[0], x + 24); lo[2] = Math.min(lo[2], z - 24); hi[2] = Math.max(hi[2], z + 24); hi[1] = Math.max(hi[1], 88); }
     const center = [(lo[0] + hi[0]) / 2, 0, (lo[2] + hi[2]) / 2]; let r = 0;
     for (const f of fr) for (let v = 0; v < mesh.n; v += 3) r = Math.max(r, Math.hypot(f.pos[v * 3] - center[0], f.pos[v * 3 + 2] - center[2]));
     scene = { frames: fr, floor: def.floor, props: def.props, held: def.held, mat: def.mat || 'z', center, top: hi[1], radius: Math.max(r, 34), disc: Math.max(104, r + 12) };
@@ -281,7 +273,7 @@
   // ---------------------------------------------------------------- the other side: poses, props and camera mirrored
   function mirror(d) {
     const turn = o => { const q = o.slice(); q[0] = -q[0]; return q; }, props = {};
-    for (const k in d.props || {}) { const o = d.props[k]; props[k] = k === 'chair' || k === 'wall' ? [-o[0], o[1], -(o[2] || 0)] : (Array.isArray(o[0]) ? o : [o]).map(q => { const r = turn(q); if (r[6]) r[6] = -r[6]; return r; }); }
+    for (const k in d.props || {}) { const o = d.props[k]; props[k] = k === 'wall' ? [-o[0], o[1], -(o[2] || 0)] : (Array.isArray(o[0]) ? o : [o]).map(q => { const r = turn(q); if (r[6]) r[6] = -r[6]; return r; }); }
     return { ...d, frames: d.frames.map(Pose.flip), bad: d.bad && Pose.flip(d.bad), props, held: d.held && { ...d.held, foot: d.held.foot === 'L' ? 'R' : 'L' }, view: d.view && [-d.view[0], ...d.view.slice(1)] };
   }
   // The plain standing figure used for the body map: arms a little away from the sides so nothing is hidden

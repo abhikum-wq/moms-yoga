@@ -20,9 +20,9 @@
 
   // ---------------------------------------------------------------- all moves
   const L = Y.Library = { kind: '', pos: '', zone: '', text: '', scroll: 0 };
-  const KINDS = [['', 'All'], ['strength', 'Strength'], ['stretch', 'Flexibility'], ['mobility', 'Gentle'], ['balance', 'Balance'], ['rest', 'Rest']], POSN = [['', 'Anywhere'], ['chair', 'On a chair'], ['stand', 'Standing'], ['mat', 'On the mat']];
+  const KINDS = [['', 'All'], ['strength', 'Strength'], ['stretch', 'Flexibility'], ['mobility', 'Gentle'], ['balance', 'Balance'], ['rest', 'Rest']], POSN = [['', 'Anywhere'], ['stand', 'Standing'], ['mat', 'On the mat'], ['kit', 'With dumbbells']];
   const words = id => { const g = G[id]; return [g.name, g.sk, Y.KIND[g.kind], Y.where(id), ...[...g.work, ...g.assist, ...g.stretch].flatMap(m => NAMES[m].slice(0, 2))].join(' ').toLowerCase(); };
-  const match = id => { const g = G[id]; return (!L.kind || g.kind === L.kind) && (!L.pos || (L.pos === 'mat' ? ['kneel', 'floor'].includes(g.pos) : g.pos === L.pos)) && (!L.zone || ((g.help[L.zone] || 0) >= 1 && (g.load[L.zone] || 0) < 2)) && L.text.toLowerCase().split(/\s+/).every(w => words(id).includes(w)); };
+  const match = id => { const g = G[id]; return (!L.kind || g.kind === L.kind) && (!L.pos || (L.pos === 'mat' ? ['kneel', 'floor'].includes(g.pos) : L.pos === 'kit' ? g.kit : g.pos === L.pos)) && (!L.zone || ((g.help[L.zone] || 0) >= 1 && (g.load[L.zone] || 0) < 2)) && L.text.toLowerCase().split(/\s+/).every(w => words(id).includes(w)); };
   const chips = (name, a, v) => `<div class="scroll" role="group" aria-label="${name === 'kind' ? 'Type of move' : 'Position'}">${a.map(([k, t]) => `<button class="chip" data-f="${name}" data-v="${k}" aria-pressed="${v === k}">${t}</button>`).join('')}</div>`;
   L.render = main => {
     const root = el(`<section class="page moves"><div class="head"><h1>All moves</h1><a class="round" href="#you" aria-label="About you and settings">${icon('you')}</a></div>
@@ -53,7 +53,7 @@
         <div class="tools">${mv.sides ? `<button class="pill" data-side>${icon('swap')}<span>Left side</span></button>` : '<span></span>'}<button class="pill" data-hold>${icon('pause')}<span>Pause</span></button></div></div>
       <div class="page"><h1>${g.name}</h1><p class="sk">${esc(g.sk)}</p>
         <p class="facts"><span class="${kind}">${Y.KIND[g.kind]}</span><span>${Y.where(id)}</span><span>${['', 'Gentle', 'Medium', 'Stronger'][g.level]}</span><span>${U.usual(id)}</span></p>
-        ${note ? `<div class="card warn"><p>${icon('shield')}<span>${note}</span></p></div>` : ''}
+        ${g.kit ? `<p class="hint">${Y.KIT}</p>` : ''}${note ? `<div class="card warn"><p>${icon('shield')}<span>${note}</span></p></div>` : ''}
         <ul class="key" aria-label="Muscles used">${U.key(g)}</ul>
         <h2>How to do it</h2><ol class="steps">${g.steps.map(([t], i) => `<li><button data-step="${i}"><span data-t="${esc(t)}">${say(t)}</span></button></li>`).join('')}</ol>
         <p class="feel"><b>Where you feel it:</b> <span data-t="${esc(g.feel)}">${say(g.feel)}</span>.</p>
